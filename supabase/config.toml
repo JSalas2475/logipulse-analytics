@@ -1,0 +1,13 @@
+project_id = "yyjfoyozdedspyshocnj"
+
+[functions.admin-empresas]
+verify_jwt = true
+
+[functions.admin-usuarios]
+verify_jwt = true
+
+[functions.ai-claude]
+verify_jwt = true
+
+[functions.search-cse]
+verify_jwt = true

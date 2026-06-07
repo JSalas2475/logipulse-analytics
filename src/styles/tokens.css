@@ -1,0 +1,176 @@
+/* ════════════════════════════════════════════════════════════════
+   LogiPulse Analytics — Design Tokens
+   Light theme: operational clarity, sky + emerald accents
+   Dark theme: control-tower midnight with teal highlights
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── TEMA LIGHT ── */
+:root,
+html.light {
+  /* Fondos */
+  --color-bg-primary:    #F0F4F8;
+  --color-bg-secondary:  #FFFFFF;
+  --color-bg-tertiary:   #E8EDF2;
+  --color-bg-elevated:   #FFFFFF;
+  --color-bg-glass:      rgba(255, 255, 255, 0.72);
+
+  /* Bordes */
+  --color-border:        #D8E2EC;
+  --color-border-strong: #B8C8D8;
+
+  /* Texto */
+  --color-text-primary:  #0F172A;
+  --color-text-secondary:#475569;
+  --color-text-muted:    #94A3B8;
+  --color-text-disabled: #CBD5E1;
+
+  /* Acento principal — Sky (operational tech) */
+  --color-accent:        #0EA5E9;
+  --color-accent-hover:  #0284C7;
+  --color-accent-light:  #E0F2FE;
+  --color-accent-text:   #0369A1;
+
+  /* Acento secundario — Emerald (on-time / success KPIs) */
+  --color-accent-secondary:     #10B981;
+  --color-accent-secondary-hover: #059669;
+
+  /* Acento operacional — Orange (alerts, delays) */
+  --color-accent-operational: #F97316;
+
+  /* Acentos pastel — chips, badges, KPIs */
+  --color-pastel-lavender:  #BAE6FD;
+  --color-pastel-mint:      #A7F3D0;
+  --color-pastel-yellow:    #FDE68A;
+  --color-pastel-pink:      #FECDD3;
+  --color-pastel-peach:     #FED7AA;
+  --color-pastel-blue:      #BFDBFE;
+
+  /* Versiones saturadas para text-on-pastel */
+  --color-tone-lavender: #0284C7;
+  --color-tone-mint:     #059669;
+  --color-tone-yellow:   #D97706;
+  --color-tone-pink:     #E11D48;
+  --color-tone-peach:    #EA580C;
+  --color-tone-blue:     #2563EB;
+
+  /* Semánticos */
+  --color-success:       #10B981;
+  --color-success-bg:    #D1FAE5;
+  --color-error:         #EF4444;
+  --color-error-bg:      #FEE2E2;
+  --color-warning:       #F97316;
+  --color-warning-bg:    #FFEDD5;
+  --color-info:          #0EA5E9;
+  --color-info-bg:       #E0F2FE;
+
+  /* Sidebar */
+  --color-sidebar-bg:        #FFFFFF;
+  --color-sidebar-item:      transparent;
+  --color-sidebar-active:    #E0F2FE;
+  --color-sidebar-text:       #475569;
+  --color-sidebar-text-muted: #94A3B8;
+  --color-sidebar-text-active:#0369A1;
+
+  /* Sombras — tinte sky */
+  --shadow-xs:     0 1px 2px rgba(14, 165, 233, 0.06);
+  --shadow-card:   0 8px 24px rgba(14, 165, 233, 0.08);
+  --shadow-hover:  0 12px 32px rgba(14, 165, 233, 0.12);
+  --shadow-modal:  0 20px 60px rgba(15, 23, 42, 0.18);
+  --shadow-inner:  inset 0 1px 2px rgba(14, 165, 233, 0.06);
+
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-2xl:  36px;
+  --radius-full: 9999px;
+
+  --blur-glass: 20px;
+}
+
+/* ── TEMA DARK ── */
+html.dark {
+  --color-bg-primary:    #0B1220;
+  --color-bg-secondary:  #111827;
+  --color-bg-tertiary:   #1E293B;
+  --color-bg-elevated:   #1F2937;
+  --color-bg-glass:      rgba(17, 24, 39, 0.65);
+
+  --color-border:        #1E3A5F;
+  --color-border-strong: #334155;
+
+  --color-text-primary:  #F1F5F9;
+  --color-text-secondary:#94A3B8;
+  --color-text-muted:    #64748B;
+  --color-text-disabled: #475569;
+
+  --color-accent:        #38BDF8;
+  --color-accent-hover:  #7DD3FC;
+  --color-accent-light:  #0C4A6E;
+  --color-accent-text:   #BAE6FD;
+
+  --color-accent-secondary:     #34D399;
+  --color-accent-secondary-hover: #6EE7B7;
+
+  --color-accent-operational: #FB923C;
+
+  --color-pastel-lavender:  #0C4A6E;
+  --color-pastel-mint:      #064E3B;
+  --color-pastel-yellow:    #78350F;
+  --color-pastel-pink:      #4C0519;
+  --color-pastel-peach:     #7C2D12;
+  --color-pastel-blue:      #1E3A8A;
+
+  --color-tone-lavender: #7DD3FC;
+  --color-tone-mint:     #6EE7B7;
+  --color-tone-yellow:   #FCD34D;
+  --color-tone-pink:     #FDA4AF;
+  --color-tone-peach:    #FDBA74;
+  --color-tone-blue:     #93C5FD;
+
+  --color-success:       #34D399;
+  --color-success-bg:    #064E3B;
+  --color-error:         #F87171;
+  --color-error-bg:      #450A0A;
+  --color-warning:       #FB923C;
+  --color-warning-bg:    #431407;
+  --color-info:          #38BDF8;
+  --color-info-bg:       #0C4A6E;
+
+  --color-sidebar-bg:        #0B1220;
+  --color-sidebar-item:      transparent;
+  --color-sidebar-active:    #0C4A6E;
+  --color-sidebar-text:       #94A3B8;
+  --color-sidebar-text-muted: #64748B;
+  --color-sidebar-text-active:#F1F5F9;
+
+  --shadow-xs:     0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-card:   0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-hover:  0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-modal:  0 20px 60px rgba(0, 0, 0, 0.6);
+  --shadow-inner:  inset 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-2xl:  36px;
+  --radius-full: 9999px;
+
+  --blur-glass: 20px;
+}
+
+*, *::before, *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.15s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}

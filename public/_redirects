@@ -1,0 +1,4 @@
+# Cloudflare Pages — SPA routing
+# Todas las rutas que no sean archivos estáticos van a index.html
+# para que react-router se encargue del routing del cliente.
+/*    /index.html   200

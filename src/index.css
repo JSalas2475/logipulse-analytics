@@ -1,0 +1,271 @@
+/* ── Design Tokens (CSS variables de tema) ── */
+@import './styles/tokens.css';
+
+/* ── Directivas Tailwind ── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base global ── */
+@layer base {
+  html {
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    margin: 0;
+    /* Patrón sutil de fondo en light (radial soft blobs) */
+    background-image:
+      radial-gradient(at 20% 10%,  rgba(186, 230, 253, 0.40) 0px, transparent 50%),
+      radial-gradient(at 80% 90%,  rgba(167, 243, 208, 0.30) 0px, transparent 50%),
+      radial-gradient(at 90% 10%,  rgba(254, 215, 170, 0.20) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    /* En dark, blobs más sutiles */
+    background-image:
+      radial-gradient(at 20% 10%,  rgba(56, 189, 248, 0.10) 0px, transparent 50%),
+      radial-gradient(at 80% 90%,  rgba(52, 211, 153, 0.06) 0px, transparent 50%),
+      radial-gradient(at 90% 10%,  rgba(251, 146, 60, 0.06) 0px, transparent 50%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--color-pastel-lavender);
+    color: var(--color-text-primary);
+  }
+}
+
+/* ── Utilidades de componente ── */
+@layer components {
+
+  /* ── Buttons ──────────────────────────────────────────────── */
+
+  /* Botón primario — sky filled */
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-full transition-all duration-200 text-sm cursor-pointer
+           shadow-xs hover:shadow-hover hover:-translate-y-0.5 active:translate-y-0
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  /* Botón secundario — glass */
+  .btn-secondary {
+    @apply bg-bg-secondary hover:bg-bg-tertiary text-text-primary font-medium px-5 py-2.5 rounded-full
+           border border-border hover:border-border-strong
+           transition-all duration-200 text-sm cursor-pointer
+           shadow-xs hover:shadow-card
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Botón ghost — sin fondo */
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-tertiary font-medium px-4 py-2 rounded-full
+           transition-colors duration-150 text-sm cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Botón pill chico — para chips/filters */
+  .btn-pill {
+    @apply bg-accent-light hover:bg-accent text-accent-text hover:text-white font-medium
+           px-4 py-1.5 rounded-full text-xs transition-colors cursor-pointer;
+  }
+
+  /* ── Cards ────────────────────────────────────────────────── */
+
+  /* Card base — sólida, rounded-3xl estilo dashboards modernos */
+  .card {
+    @apply bg-bg-secondary border border-border rounded-2xl shadow-card p-7 lg:p-8;
+  }
+
+  /* Card glass — semi-transparente con blur */
+  .card-glass {
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    @apply border border-border rounded-2xl shadow-card p-7 lg:p-8;
+  }
+
+  /* Card con hover ascender */
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-hover hover:-translate-y-1 cursor-pointer;
+  }
+
+  /* KPI Card — con círculo decorativo en fondo */
+  .kpi-card {
+    @apply card relative overflow-hidden;
+  }
+  .kpi-card .kpi-circle {
+    @apply absolute rounded-full opacity-50 pointer-events-none;
+    filter: blur(8px);
+  }
+
+  /* ── Inputs ────────────────────────────────────────────────── */
+
+  .input {
+    @apply bg-bg-tertiary border border-border rounded-full px-5 py-2.5
+           text-text-primary placeholder:text-text-muted text-sm w-full
+           focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-light
+           transition-all duration-150;
+  }
+
+  .input-square {
+    @apply input rounded-lg;
+  }
+
+  textarea.input {
+    @apply rounded-lg py-3 leading-relaxed;
+    min-height: 6rem;
+  }
+
+  /* Label */
+  .label {
+    @apply block text-text-secondary text-xs font-semibold uppercase tracking-wide mb-2;
+  }
+
+  /* ── Chips & Badges ───────────────────────────────────────── */
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           text-xs font-medium transition-colors;
+  }
+  .chip-lavender { background: var(--color-pastel-lavender); color: var(--color-tone-lavender); }
+  .chip-mint     { background: var(--color-pastel-mint);     color: var(--color-tone-mint); }
+  .chip-yellow   { background: var(--color-pastel-yellow);   color: var(--color-tone-yellow); }
+  .chip-pink     { background: var(--color-pastel-pink);     color: var(--color-tone-pink); }
+  .chip-peach    { background: var(--color-pastel-peach);    color: var(--color-tone-peach); }
+  .chip-blue     { background: var(--color-pastel-blue);     color: var(--color-tone-blue); }
+
+  /* ── Sidebar ──────────────────────────────────────────────── */
+
+  /* Item de sidebar — circular icon style */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-full
+           text-sidebar-text hover:text-sidebar-text-active hover:bg-sidebar-active
+           transition-all duration-200 cursor-pointer text-sm font-medium;
+  }
+  .sidebar-item.active {
+    @apply bg-sidebar-active text-sidebar-text-active font-semibold;
+  }
+
+  /* Sidebar icon-only (compact) */
+  .sidebar-icon-btn {
+    @apply w-11 h-11 rounded-full flex items-center justify-center
+           text-sidebar-text hover:text-sidebar-text-active hover:bg-sidebar-active
+           transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-icon-btn.active {
+    @apply bg-sidebar-active text-sidebar-text-active;
+  }
+
+  /* ── Utility: focus visible ring ──────────────────────────── */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+}
+
+/* ── Utilidades custom ──────────────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism shorthand */
+  .glass {
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+  }
+
+  /* Gradient text accent */
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-tone-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft glow ring (para CTAs destacados) */
+  .glow-accent {
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.08), 0 8px 24px rgba(14, 165, 233, 0.20);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+   * RGB glow animado — al hover, el elemento queda envuelto en un
+   * halo que rota por todo el espectro de color (3s ciclo completo).
+   * Usado en `TaskCard` del Kanban.
+   * Box-shadow se renderiza FUERA del elemento, no se ve afectado
+   * por `overflow: hidden`. Compatible con todos los navegadores.
+   * ───────────────────────────────────────────────────────────── */
+  .rgb-glow-hover {
+    transition: box-shadow 0.35s ease, transform 0.2s ease;
+  }
+
+  .rgb-glow-hover:hover {
+    animation: rgb-glow-cycle 8s linear infinite;
+  }
+
+  @keyframes rgb-glow-cycle {
+    0% {
+      box-shadow:
+        0 0 0 1px rgba( 14, 165, 233, 0.65),
+        0 0 8px 0  rgba( 14, 165, 233, 0.45);
+    }
+    14% {                                      /* púrpura → magenta */
+      box-shadow:
+        0 0 0 1px rgba(139,   0, 255, 0.55),
+        0 0 8px 0  rgba(139,   0, 255, 0.35);
+    }
+    28% {                                      /* rosa */
+      box-shadow:
+        0 0 0 1px rgba(255,   0, 128, 0.55),
+        0 0 8px 0  rgba(255,   0, 128, 0.35);
+    }
+    42% {                                      /* naranja */
+      box-shadow:
+        0 0 0 1px rgba(255, 140,   0, 0.55),
+        0 0 8px 0  rgba(255, 140,   0, 0.35);
+    }
+    57% {                                      /* amarillo */
+      box-shadow:
+        0 0 0 1px rgba(255, 215,   0, 0.55),
+        0 0 8px 0  rgba(255, 215,   0, 0.35);
+    }
+    71% {                                      /* verde */
+      box-shadow:
+        0 0 0 1px rgba(  0, 255, 128, 0.55),
+        0 0 8px 0  rgba(  0, 255, 128, 0.35);
+    }
+    85% {                                      /* cyan */
+      box-shadow:
+        0 0 0 1px rgba(  0, 191, 255, 0.55),
+        0 0 8px 0  rgba(  0, 191, 255, 0.35);
+    }
+    100% {
+      box-shadow:
+        0 0 0 1px rgba( 14, 165, 233, 0.65),
+        0 0 8px 0  rgba( 14, 165, 233, 0.45);
+    }
+  }
+}
