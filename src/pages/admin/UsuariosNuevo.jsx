@@ -67,7 +67,7 @@ export default function UsuariosNuevo() {
       ? `${form.nombre.trim()} ${form.apellido.trim()}`
       : form.nombre.trim()
 
-    const { data, error } = await createUsuario({
+    const { error } = await createUsuario({
       email:             form.email.trim().toLowerCase(),
       password:          form.password,
       nombre,

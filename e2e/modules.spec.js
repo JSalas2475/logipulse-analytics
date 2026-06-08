@@ -1,4 +1,3 @@
-/* eslint-env node */
 import { test, expect } from '@playwright/test'
 
 const demoEmail = process.env.E2E_DEMO_EMAIL
