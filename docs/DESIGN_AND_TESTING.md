@@ -4,14 +4,14 @@ MSSE Capstone — Quantic School of Business and Technology
 
 ## 1. Architecture Overview
 
-LogiPulse Analytics is a **modular SPA** backed by **Supabase BaaS**:
+LogiPulse Analytics is a **modular logistics SPA** backed by **Supabase BaaS**.
 
 ```mermaid
 flowchart LR
   Browser[React SPA] --> Auth[Supabase Auth JWT]
   Browser --> RLS[PostgREST + RLS]
   Browser --> Edge[Edge Functions]
-  Edge --> Claude[Anthropic Claude API]
+  Edge --> Gemini[Google Gemini API]
   Edge --> DB[(PostgreSQL)]
   RLS --> DB
 ```
@@ -20,28 +20,14 @@ flowchart LR
 
 | Pattern | Application | Rationale |
 |---------|-------------|-----------|
-| **BaaS / Serverless** | Supabase Auth, DB, Edge Functions | Rapid delivery, RLS-native multi-tenancy, no custom server ops |
-| **Modular SPA** | Route-per-module, `modules.js` catalog | Independent feature areas aligned to logistics domains |
-| **Repository (Storage layer)** | `src/lib/*Storage.js` | Decouples UI from PostgREST queries |
-| **Guard-based routing** | `ProtectedRoute`, `AdminRoute` | Auth enforcement without server sessions |
-| **Edge Function proxy** | `ai-claude`, admin CRUD | Secrets never exposed to browser bundle |
+| **BaaS / Serverless** | Supabase Auth, DB, Edge Functions | Rapid delivery, RLS-native multi-tenancy |
+| **Modular SPA** | Route-per-module, `modules.js` catalog | Logistics domains only |
+| **Repository (Storage layer)** | `src/lib/*Storage.js` | Decouples UI from PostgREST |
+| **Guard-based routing** | `ProtectedRoute`, `AdminRoute` | Auth without server sessions |
+| **Edge Function proxy** | `ai-gemini`, admin CRUD | Secrets never in client bundle |
+| **RAG-lite prompt layering** | `aiContextBuilder.js` + `contexto_ia` | Operational AI without vector DB |
 
-### Technology Choices
-
-- **React 19 + Vite**: Fast HMR, modern concurrent features
-- **Tailwind + CSS tokens**: Themeable light/dark operational UI
-- **Supabase RLS**: Multi-tenant isolation by `empresa_id`
-- **Claude AI**: Logistics insights, NL queries on KPIs (Fase 3)
-
-### Deployment (Recommended)
-
-| Option | Cost | Notes |
-|--------|------|-------|
-| **Render Static Site** | Free tier | SPA from `dist/`, env vars for Supabase |
-| **Railway** | Free tier limited | Alternative static hosting |
-| **Supabase** | Free tier | DB, Auth, Edge Functions |
-
-## 2. Module Architecture (Fase 2 Plan)
+## 2. Module Architecture
 
 | Module | Route | Storage | DB Tables |
 |--------|-------|---------|-----------|
@@ -49,53 +35,127 @@ flowchart LR
 | Freight Audit | `/fin` | `freightStorage.js` | `carriers`, `freight_invoices` |
 | Risk & Compliance | `/lgl` | `complianceStorage.js` | `route_alerts` |
 | Data Pipeline | `/pipeline` | `pipelineStorage.js` | `edi_ingest_logs` |
+| LogiPulse AI | `/ia` | `ai.js` + `aiContextBuilder.js` | `empresas.contexto_ia`, ops tables |
+| Integrations | `/integraciones` | `integrationsStorage.js` | `empresa_integraciones` |
 
-## 3. Security Design
+**Data architecture:** Operational tables are **read-only in the UI**. Data enters via SQL migrations/seeds or manual INSERT. See [DATA.md](./DATA.md).
 
-- JWT sessions via Supabase Auth (`sb-user-auth` storage key)
-- RLS policies: `is_superadmin()`, `current_user_empresa_id()`
-- Admin operations via Edge Functions with `service_role`
-- CSP headers in `public/_headers`
+Migrations: `20260608000000_logistics_modules.sql`, `20260608010000_logistics_demo_seed.sql`, `20260609000000_enable_ia_integraciones_modules.sql`, `20260610000000_northline_contexto_ia_seed.sql`
 
-## 4. Testing Strategy
+## 3. LogiPulse AI Architecture
 
-### Fase 1 (Current)
+LogiPulse AI is an **AI system** (not a generic chat embed): static instructions + tenant profile + live operational snapshot.
 
-- Manual smoke: login, logout, navigation, theme toggle
-- `npm run lint` — ESLint static analysis
-- `npm run build` — production build verification
-- GitHub Actions CI: lint + build on push/PR
+```mermaid
+flowchart TB
+  subgraph client [React Client]
+    LC[LogisticsChat.jsx]
+    ACB[aiContextBuilder.js]
+    CTX[empresas.contexto_ia]
+  end
+  subgraph edge [Supabase Edge]
+    AG[ai-gemini]
+  end
+  subgraph data [Tenant Data]
+    SH[shipments]
+    AL[route_alerts]
+    EDI[edi_ingest_logs]
+  end
+  LC --> ACB
+  ACB --> SH
+  ACB --> AL
+  ACB --> EDI
+  LC --> CTX
+  LC -->|system prompt| AG
+  AG --> Gemini[Google Gemini 2.5 Flash]
+```
 
-### Fase 2 (Planned)
+### Prompt layering
 
-| Type | Tool | Scope |
+| Layer | Source | Purpose |
+|-------|--------|---------|
+| **Static** | `BASE_SYSTEM` in `LogisticsChat.jsx` | Role, tone, brevity (≤5 bullets) |
+| **Tenant profile** | `withEmpresaContext()` + `contexto_ia` JSON | Fleet, lanes, carriers, compliance |
+| **Live snapshot** | `buildOperationalSnapshot()` | KPIs, at-risk shipments, alerts, EDI health (~500 tokens) |
+
+### Edge Function (`ai-gemini`)
+
+- Model: `gemini-2.5-flash`
+- `thinkingConfig.thinkingBudget: 0` — prevents thinking tokens from consuming output budget
+- `maxOutputTokens: 2048` — full responses for demo
+- Returns `finishReason`; appends truncation notice on `MAX_TOKENS`
+- Secret: `GEMINI_API_KEY` ([Google AI Studio](https://aistudio.google.com))
+
+## 4. Deployment Options & Cost Implications
+
+| Tier | Platform | Cost (typical) | Limits | Capstone fit |
+|------|----------|----------------|--------|--------------|
+| **Free** | Render Static Site | $0/mo | 100 GB bandwidth, cold starts N/A (static) | ✅ Demo + grader access |
+| **Free** | Supabase | $0/mo | 500 MB DB, 50K MAU, 500K Edge invocations | ✅ NorthLine seed + AI chat |
+| **Paid** | Render | ~$7+/mo | Custom domains, more bandwidth | Optional for production |
+| **Paid** | Supabase Pro | ~$25/mo | Backups, more DB, higher Edge limits | Optional if demo traffic grows |
+| **Free tier** | Google AI Studio (Gemini) | $0 | ~20 RPD on 2.5 Flash (varies) | ✅ Demo; link billing if quota hit |
+
+**Recommendation for Capstone:** Render free static + Supabase free + Gemini free tier. Total **$0** for demo; upgrade only if traffic or AI quota exceeds limits.
+
+See [DEPLOY.md](./DEPLOY.md) for Render env vars and verification checklist.
+
+## 5. Security Design
+
+- JWT sessions via Supabase Auth
+- RLS: `is_superadmin()` OR `empresa_id = current_user_empresa_id()`
+- Admin CRUD via Edge Functions with service role
+- AI API key stored only in Edge Function secrets
+
+## 6. Testing Strategy
+
+### Test matrix (user story → test)
+
+| User story | Unit | E2E | Manual |
+|------------|------|-----|--------|
+| Analyst logs in | — | `auth.spec.js` | Demo script |
+| Control Tower KPIs | `towerStorage.test.js` | `modules.spec.js` | NorthLine data |
+| Freight / Compliance / Pipeline load | `formatters.test.js` | `modules.spec.js` (sidebar) | Demo script |
+| AI chat with tenant context | `aiContextBuilder.test.js`, `claude.test.js` | `modules.spec.js` (/ia load) | Live Gemini call |
+| Admin CRUD | `modules.test.js` | — | Superadmin path |
+| Multi-tenant isolation | — | — | RLS + two tenants |
+
+### Implemented
+
+| Type | Tool | Files |
 |------|------|-------|
-| Unit | Vitest | Storage layers, `getModulesForSession`, guards |
-| Component | React Testing Library | KPICard, Login form validation |
-| E2E | Playwright | Login flow, module navigation |
-| CI gate | GitHub Actions | Block merge on test failure |
+| Unit | Vitest | `modules.test.js`, `formatters.test.js`, `claude.test.js`, `towerStorage.test.js`, `aiContextBuilder.test.js` |
+| E2E | Playwright | `e2e/auth.spec.js`, `e2e/modules.spec.js` |
+| CI | GitHub Actions | lint + test + build + e2e |
 
-### Fase 3 (AI)
+**E2E module smoke:** Set `E2E_DEMO_EMAIL` and `E2E_DEMO_PASSWORD` (NorthLine analyst) in CI secrets or local env. Tests skip gracefully when unset.
 
-- Integration tests for `ai-claude` Edge Function (mocked Anthropic)
-- Prompt regression tests for logistics context
+```bash
+npm test
+npm run test:e2e
+npm run lint
+npm run build
+```
 
-## 5. Sprint Mapping
+## 7. Sprint Mapping
 
 | Sprint | Focus | Status |
 |--------|-------|--------|
-| Sprint 1 | Rebrand + cleanup + arch scaffold | In progress |
-| Sprint 2 | Module implementation + DB migrations | Planned |
-| Sprint 3 | AI features + tests + deploy + demo | Planned |
+| Sprint 1 | Rebrand + greenfield setup | Done |
+| Sprint 2 | Redesign + logistics modules + tests | Done |
+| Sprint 3 | AI chat + data docs + deploy prep | Done |
+| Sprint 4 | Gemini fix, operational snapshot, tests, doc hardening | Done |
 
-## 6. Gap Analysis vs Rubric (Target: 5)
+## 8. Rubric Alignment
 
-| Requirement | Status | Action |
-|-------------|--------|--------|
-| Documented repo | Done (Fase 1) | Maintain README + this doc |
-| Deploy link | Pending | Fase 2 — Render/Railway |
-| Task board | Outline in TRELLO.md | Create live Trello board |
-| CI/CD | ci.yml added | Add tests in Fase 2 |
-| Automated tests | Pending | Vitest + Playwright Fase 2 |
-| AI system | Partial (`ai-claude`) | Expand logistics prompts Fase 3 |
-| Demo recording | Pending | Fase 3 |
+| Requirement | Status |
+|-------------|--------|
+| Documented repo | Done |
+| Deploy link | Set in README after Render deploy |
+| Task board | `docs/TRELLO.md` |
+| CI/CD with tests | Done |
+| Automated tests | Unit + E2E |
+| Design doc (patterns, deployment costs, testing) | This file |
+| AI engineering techniques | Section 3 |
+| Data documentation | [DATA.md](./DATA.md) |
+| Demo script | [DEMO_SCRIPT.md](./DEMO_SCRIPT.md) |

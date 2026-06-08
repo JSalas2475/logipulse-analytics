@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Las llamadas a Anthropic y Google CSE ahora pasan por las Edge Functions
-// `ai-claude` y `search-cse` de Supabase (ver supabase/functions/). El proxy
+// `ai-gemini` y `search-cse` de Supabase (ver supabase/functions/). El proxy
 // local solo se mantiene para servicios cuya migración a Edge Function
 // queda pendiente (Serper, GreenAPI).
 export default defineConfig(({ mode }) => {

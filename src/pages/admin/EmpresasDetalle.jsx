@@ -5,18 +5,18 @@ import { ArrowLeft, Save, ToggleLeft, ToggleRight, Users } from 'lucide-react'
 import { getEmpresaById, updateEmpresa, uploadLogoEmpresa, getPerfilesByEmpresa } from '../../lib/storage'
 import { useToast } from '../../components/ui/Toast'
 import { MODULE_LABELS } from '../../data/mockData'
+import { ALL_MODULE_IDS } from '../../config/modules'
 import DropZone from '../../components/ui/DropZone'
 import Badge from '../../components/ui/Badge'
 import Stepper from '../../components/ui/Stepper'
 import EmptyState from '../../components/ui/EmptyState'
 
-const TABS = ['General', 'Identidad / Logos', 'Perfiles']
-const TODOS_LOS_MODULOS = ['FIN', 'MKT', 'DO', 'LGL']
+const TABS = ['General', 'Identity / Logos', 'Profiles']
 
 const INDUSTRIAS = [
-  'Consultoría', 'Construcción', 'Farmacéutica', 'Manufactura',
-  'Servicios Financieros', 'Tecnología', 'Transporte y Logística',
-  'Retail', 'Educación', 'Salud', 'Otro',
+  'Consulting', 'Construction', 'Pharmaceutical', 'Manufacturing',
+  'Financial Services', 'Technology', 'Transportation & Logistics',
+  'Retail', 'Education', 'Healthcare', 'Other',
 ]
 
 export default function EmpresasDetalle() {
@@ -63,9 +63,9 @@ export default function EmpresasDetalle() {
   if (!empresa || !form) {
     return (
       <div className="p-6">
-        <p className="text-text-muted text-sm">Empresa no encontrada.</p>
+        <p className="text-text-muted text-sm">Company not found.</p>
         <button onClick={() => navigate('/admin/empresas')} className="btn-secondary mt-4">
-          Volver a la lista
+          Back to list
         </button>
       </div>
     )
@@ -82,12 +82,12 @@ export default function EmpresasDetalle() {
 
   const handleSave = async () => {
     const e = {}
-    if (!form.nombre.trim()) e.nombre = 'El nombre es obligatorio.'
-    if (!form.ciudad.trim()) e.ciudad = 'La ciudad es obligatoria.'
-    if (form.modulos_habilitados.length === 0) e.modulos = 'Selecciona al menos un módulo.'
+    if (!form.nombre.trim()) e.nombre = 'Name is required.'
+    if (!form.ciudad.trim()) e.ciudad = 'City is required.'
+    if (form.modulos_habilitados.length === 0) e.modulos = 'Select at least one module.'
     if (Object.keys(e).length > 0) {
       setErrors(e)
-      toast.warning('Corrige los campos marcados.')
+      toast.warning('Fix the highlighted fields.')
       return
     }
 
@@ -119,11 +119,11 @@ export default function EmpresasDetalle() {
     setSaving(false)
 
     if (error) {
-      toast.error('Error al actualizar la empresa.')
+      toast.error('Failed to update company.')
       return
     }
 
-    toast.success('Empresa actualizada correctamente')
+    toast.success('Company updated successfully')
     navigate('/admin/empresas')
   }
 
@@ -133,7 +133,7 @@ export default function EmpresasDetalle() {
       <div className="space-y-5 max-w-lg">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="label">Nombre <span className="text-error">*</span></label>
+            <label className="label">Name <span className="text-error">*</span></label>
             <input
               type="text"
               className={`input ${errors.nombre ? 'border-error' : ''}`}
@@ -143,7 +143,7 @@ export default function EmpresasDetalle() {
             {errors.nombre && <p className="text-error text-xs mt-1">{errors.nombre}</p>}
           </div>
           <div>
-            <label className="label">Ciudad <span className="text-error">*</span></label>
+            <label className="label">City <span className="text-error">*</span></label>
             <input
               type="text"
               className={`input ${errors.ciudad ? 'border-error' : ''}`}
@@ -155,17 +155,17 @@ export default function EmpresasDetalle() {
         </div>
 
         <div>
-          <label className="label">Industria</label>
+          <label className="label">Industry</label>
           <select className="input" value={form.industria} onChange={e => setForm(p => ({ ...p, industria: e.target.value }))}>
-            <option value="">Selecciona una industria</option>
+            <option value="">Select an industry</option>
             {INDUSTRIAS.map(i => <option key={i} value={i}>{i}</option>)}
           </select>
         </div>
 
         <div>
-          <label className="label">Módulos habilitados <span className="text-error">*</span></label>
+          <label className="label">Enabled modules <span className="text-error">*</span></label>
           <div className="flex flex-wrap gap-2 mt-1">
-            {TODOS_LOS_MODULOS.map(mod => (
+            {ALL_MODULE_IDS.map(mod => (
               <button
                 key={mod}
                 type="button"
@@ -185,7 +185,7 @@ export default function EmpresasDetalle() {
         </div>
 
         <div>
-          <label className="label">Color primario</label>
+          <label className="label">Primary color</label>
           <div className="flex items-center gap-3">
             <input
               type="color"
@@ -209,7 +209,7 @@ export default function EmpresasDetalle() {
             }
           </button>
           <p className="text-text-primary text-sm font-medium">
-            Estado: {form.estado === 'activa' ? 'Activa' : 'Inactiva'}
+            Status: {form.estado === 'activa' ? 'Active' : 'Inactive'}
           </p>
         </div>
       </div>
@@ -219,16 +219,16 @@ export default function EmpresasDetalle() {
     (
       <div className="space-y-5 max-w-md">
         <DropZone
-          label="Logo — tema oscuro"
+          label="Logo — dark theme"
           onFile={file => setForm(p => ({ ...p, logo_dark: file }))}
         />
         <DropZone
-          label="Logo — tema claro"
+          label="Logo — light theme"
           onFile={file => setForm(p => ({ ...p, logo_light: file }))}
         />
         <p className="text-text-muted text-xs">
-          El logo activo se mostrará en el sidebar de los usuarios de esta empresa.
-          Formatos: PNG, JPG, SVG — máx. 2 MB.
+          The active logo will appear in the sidebar for this company's users.
+          Formats: PNG, JPG, SVG — max. 2 MB.
         </p>
       </div>
     ),
@@ -237,23 +237,23 @@ export default function EmpresasDetalle() {
     (
       <div className="space-y-4">
         <p className="text-text-secondary text-sm">
-          Usuarios registrados en esta empresa.
+          Users registered with this company.
         </p>
         {perfilesEmpresa.length === 0 ? (
           <EmptyState
             icon={Users}
-            title="Sin usuarios vinculados"
-            description="Agrega usuarios desde la sección de Usuarios del panel admin."
+            title="No linked users"
+            description="Add users from the Users section in the admin panel."
           />
         ) : (
           <div className="card p-0 overflow-hidden">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-bg-tertiary">
-                  <th className="text-left px-5 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Nombre</th>
+                  <th className="text-left px-5 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Name</th>
                   <th className="text-left px-4 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Email</th>
-                  <th className="text-left px-4 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Módulos</th>
-                  <th className="text-center px-4 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Estado</th>
+                  <th className="text-left px-4 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Modules</th>
+                  <th className="text-center px-4 py-3 text-text-muted font-semibold text-xs uppercase tracking-wide">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -267,7 +267,7 @@ export default function EmpresasDetalle() {
                       </div>
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <Badge label={u.activo ? 'Activo' : 'Inactivo'} variant={u.activo ? 'success' : 'default'} />
+                      <Badge label={u.activo ? 'Active' : 'Inactive'} variant={u.activo ? 'success' : 'default'} />
                     </td>
                   </tr>
                 ))}
@@ -285,7 +285,7 @@ export default function EmpresasDetalle() {
         <button
           onClick={() => navigate('/admin/empresas')}
           className="text-text-muted hover:text-text-primary transition-colors"
-          aria-label="Volver"
+          aria-label="Back"
         >
           <ArrowLeft size={18} />
         </button>
@@ -304,14 +304,14 @@ export default function EmpresasDetalle() {
         />
         <div className="mt-8 pt-5 border-t border-border flex justify-end gap-3">
           <button onClick={() => navigate('/admin/empresas')} className="btn-secondary" disabled={saving}>
-            Cancelar
+            Cancel
           </button>
           <button onClick={handleSave} disabled={saving} className="btn-primary flex items-center gap-2">
             {saving
               ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               : <Save size={15} />
             }
-            Guardar cambios
+            Save changes
           </button>
         </div>
       </div>

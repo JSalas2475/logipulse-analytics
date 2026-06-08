@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { supabase } from '../lib/supabase'
+import { requireSupabase } from '../lib/supabase'
 
 async function getEmpresaDatos(empresa_id) {
   if (!empresa_id) return null
-  // RLS permite a un usuario autenticado leer su propia empresa.
+  const supabase = requireSupabase()
   const { data, error } = await supabase
     .from('empresas')
     .select('logo_dark, logo_light, contexto_ia')
@@ -30,8 +30,8 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   async function cargarPerfil(authUser) {
+    const supabase = requireSupabase()
     try {
-      // RLS permite a cada usuario leer su propio perfil
       const { data: profile } = await supabase
         .from('usuarios')
         .select('*')
@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
         rol:               profile?.rol               ?? (esSuperadmin ? 'superadmin' : 'usuario'),
         empresa_id,
         empresa_nombre:    profile?.empresa_nombre    ?? (esSuperadmin ? 'LogiPulse' : null),
-        modulos_asignados: profile?.modulos_asignados ?? (esSuperadmin ? ['FIN', 'MKT', 'DO', 'LGL'] : []),
+        modulos_asignados: profile?.modulos_asignados ?? (esSuperadmin ? ['FIN', 'LGL', 'DPM'] : []),
         theme:             profile?.theme             ?? 'dark',
         logo_dark:         empresaDatos?.logo_dark    ?? null,
         logo_light:        empresaDatos?.logo_light   ?? null,
@@ -65,7 +65,7 @@ export function AuthProvider({ children }) {
         rol:               esSuperadmin ? 'superadmin' : 'usuario',
         empresa_id:        null,
         empresa_nombre:    esSuperadmin ? 'LogiPulse' : null,
-        modulos_asignados: esSuperadmin ? ['FIN', 'MKT', 'DO', 'LGL'] : [],
+        modulos_asignados: esSuperadmin ? ['FIN', 'LGL', 'DPM'] : [],
         theme:             'dark',
       })
     } finally {
@@ -74,7 +74,7 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
-    // onAuthStateChange dispara INITIAL_SESSION al montar — maneja sesión existente y cambios
+    const supabase = requireSupabase()
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, s) => {
       if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
         if (s?.user) {
@@ -91,14 +91,14 @@ export function AuthProvider({ children }) {
   }, [])
 
   const login = async (email, password) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const { error } = await requireSupabase().auth.signInWithPassword({ email, password })
     if (error) return { ok: false, error: 'Credenciales incorrectas.' }
     // onAuthStateChange → cargarPerfil → setLoading(false)
     return { ok: true }
   }
 
   const logout = async () => {
-    await supabase.auth.signOut()
+    await requireSupabase().auth.signOut()
   }
 
   const refreshContexto = (contexto_ia) => {

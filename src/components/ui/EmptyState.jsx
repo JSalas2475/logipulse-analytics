@@ -11,8 +11,8 @@ import { PackageOpen } from 'lucide-react'
  */
 export default function EmptyState({
   icon: Icon = PackageOpen,
-  title = 'Sin resultados',
-  description = 'No hay datos para mostrar en este momento.',
+  title = 'No results',
+  description = 'There is no data to display at this time.',
   ctaLabel,
   onCta,
 }) {

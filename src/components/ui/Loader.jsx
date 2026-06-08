@@ -32,12 +32,14 @@ export function ClassicLoader({ className = '' }) {
  * - Si `visible` cambia a false, hace fade-out a opacity:0 (500ms).
  *   Quien lo use debe esperar 500ms antes de desmontar para que el fade-out termine.
  */
-export function BrandedLoader({ message, visible = true }) {
+const DEFAULT_MESSAGE = 'LogiPulse Analytics'
+
+export function BrandedLoader({ message = DEFAULT_MESSAGE, visible = true }) {
   return (
     <motion.div
       role="status"
-      aria-label="Cargando"
-      initial={{ opacity: 0 }}
+      aria-label="Cargando LogiPulse"
+      initial={{ opacity: visible ? 1 : 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black"

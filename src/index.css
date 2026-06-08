@@ -9,7 +9,7 @@
 /* ── Base global ── */
 @layer base {
   html {
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -19,20 +19,14 @@
     color: var(--color-text-primary);
     min-height: 100vh;
     margin: 0;
-    /* Patrón sutil de fondo en light (radial soft blobs) */
     background-image:
-      radial-gradient(at 20% 10%,  rgba(186, 230, 253, 0.40) 0px, transparent 50%),
-      radial-gradient(at 80% 90%,  rgba(167, 243, 208, 0.30) 0px, transparent 50%),
-      radial-gradient(at 90% 10%,  rgba(254, 215, 170, 0.20) 0px, transparent 50%);
+      linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
     background-attachment: fixed;
   }
 
   html.dark body {
-    /* En dark, blobs más sutiles */
     background-image:
-      radial-gradient(at 20% 10%,  rgba(56, 189, 248, 0.10) 0px, transparent 50%),
-      radial-gradient(at 80% 90%,  rgba(52, 211, 153, 0.06) 0px, transparent 50%),
-      radial-gradient(at 90% 10%,  rgba(251, 146, 60, 0.06) 0px, transparent 50%);
+      linear-gradient(180deg, #0B1220 0%, #0F172A 100%);
   }
 
   #root {
@@ -69,17 +63,15 @@
 
   /* Botón primario — sky filled */
   .btn-primary {
-    @apply bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-full transition-all duration-200 text-sm cursor-pointer
-           shadow-xs hover:shadow-hover hover:-translate-y-0.5 active:translate-y-0
-           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+    @apply bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm cursor-pointer
+           shadow-xs hover:shadow-card active:translate-y-0
+           disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  /* Botón secundario — glass */
   .btn-secondary {
-    @apply bg-bg-secondary hover:bg-bg-tertiary text-text-primary font-medium px-5 py-2.5 rounded-full
+    @apply bg-bg-secondary hover:bg-bg-tertiary text-text-primary font-medium px-5 py-2.5 rounded-lg
            border border-border hover:border-border-strong
            transition-all duration-200 text-sm cursor-pointer
-           shadow-xs hover:shadow-card
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
@@ -100,7 +92,31 @@
 
   /* Card base — sólida, rounded-3xl estilo dashboards modernos */
   .card {
-    @apply bg-bg-secondary border border-border rounded-2xl shadow-card p-7 lg:p-8;
+    @apply bg-bg-secondary border border-border rounded-xl shadow-xs p-5 lg:p-6;
+  }
+
+  .panel {
+    @apply bg-bg-secondary border border-border rounded-lg p-4 lg:p-5;
+  }
+
+  .data-table thead tr {
+    @apply border-b border-border bg-bg-tertiary;
+  }
+  .data-table th {
+    @apply text-left text-xs font-semibold uppercase tracking-wide text-text-muted px-4 py-3;
+  }
+  .data-table td {
+    @apply px-4 py-3 text-sm text-text-primary border-b border-border;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-bg-tertiary;
+  }
+
+  .input {
+    @apply bg-bg-tertiary border border-border rounded-lg px-4 py-2.5
+           text-text-primary placeholder:text-text-muted text-sm w-full
+           focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-light
+           transition-all duration-150;
   }
 
   /* Card glass — semi-transparente con blur */
@@ -126,13 +142,6 @@
   }
 
   /* ── Inputs ────────────────────────────────────────────────── */
-
-  .input {
-    @apply bg-bg-tertiary border border-border rounded-full px-5 py-2.5
-           text-text-primary placeholder:text-text-muted text-sm w-full
-           focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-light
-           transition-all duration-150;
-  }
 
   .input-square {
     @apply input rounded-lg;

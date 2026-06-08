@@ -1,80 +1,77 @@
 # LogiPulse Analytics
 
-Supply Chain BI & Operations Hub — plataforma modular de inteligencia operativa y optimización de cadena de suministro.
+Supply Chain BI & Operations Hub — modular platform for operational intelligence and supply chain optimization.
 
 **MSSE Capstone Project** — Quantic School of Business and Technology
 
 ## Stack
 
-- **Frontend**: React 19 + Vite 8 + Tailwind 3 + framer-motion + recharts
-- **Backend**: Supabase (Postgres + Auth + Storage + Edge Functions)
-- **AI**: Claude via Edge Function `ai-claude`
-- **Deploy target**: Render / Railway (static SPA + Supabase BaaS)
+- **Frontend**: React 19 + Vite 8 + Tailwind 3 + IBM Plex Sans + recharts
+- **Backend**: Supabase (Postgres + Auth + Edge Functions)
+- **AI**: Google Gemini via Edge Function `ai-gemini` + logistics chat at `/ia`
+- **Deploy**: [Render](https://render.com) static site — see [docs/DEPLOY.md](./docs/DEPLOY.md)
 
-## Módulos
+## Modules
 
-| Módulo | Ruta | Descripción |
+| Module | Route | Description |
 |--------|------|-------------|
-| Control Tower | `/dashboard` | KPIs de transporte en tiempo real |
-| Freight Audit | `/fin` | Carriers, costos y auditoría de fletes |
-| Risk & Compliance | `/lgl` | Disrupciones, aduanas y cumplimiento |
-| Data Pipeline | `/pipeline` | Ingesta EDI y salud de datos (Fase 2) |
-| LogiPulse AI | `/ia` | Contexto de IA para análisis logístico |
+| Control Tower | `/dashboard` | OTD KPIs, cost/mile, at-risk shipments |
+| Freight Audit | `/fin` | Carrier scorecards + invoice audit |
+| Risk & Compliance | `/lgl` | Weather, customs, port alerts |
+| Data Pipeline | `/pipeline` | EDI ingest health |
+| LogiPulse AI | `/ia` | Context + Gemini assistant |
+| Integrations | `/integraciones` | TMS, WMS, EDI, ERP |
 
-## Inicio rápido
+## Quick start
 
-```bash
-npm install
-cp .env.example .env.local   # configurar Supabase
-npm run dev                  # http://localhost:5173
+```powershell
+npm.cmd install
+copy .env.example .env.local
+npm.cmd run db:push
+npm.cmd run functions:deploy
+npm.cmd run dev
 ```
 
-Ver **[ONBOARDING.md](./ONBOARDING.md)** para setup completo.
+See **[ONBOARDING.md](./ONBOARDING.md)** for greenfield Supabase setup.
 
-## Estructura
+## Demo path
 
-```
-logipulse-analytics/
-├── src/
-│   ├── pages/         # tower/, freight/, compliance/, pipeline/ (Fase 2)
-│   ├── components/    # UI compartido y widgets por módulo
-│   ├── lib/           # Storage layers (Supabase PostgREST)
-│   ├── context/       # AuthContext, ThemeContext
-│   └── router/        # React Router + guards
-├── supabase/
-│   ├── functions/     # admin-*, ai-claude, search-cse
-│   └── migrations/    # Schema + RLS multi-tenant
-├── docs/              # Design & testing document
-└── legacy/            # Integraciones heredadas (excluidas del producto)
-```
+1. `npm run db:push` — seed **NorthLine Logistics** + demo data
+2. Login superadmin → verify NorthLine in Admin (or create analyst)
+3. Create analyst user assigned to NorthLine (modules: FIN, LGL, DPM, ia, integraciones)
+4. Login as analyst → full sidebar → Control Tower → AI chat
 
-## Entregables Capstone
+**Data source:** [docs/DATA.md](./docs/DATA.md)
 
-| Entregable | Ubicación |
-|------------|-----------|
-| Repositorio | Este repo — compartir con `quantic-grader` |
-| Deploy | URL en README tras Fase 2 |
-| Task board | [Trello Board](https://trello.com) — ver `docs/TRELLO.md` |
-| Design & Testing | [docs/DESIGN_AND_TESTING.md](./docs/DESIGN_AND_TESTING.md) |
-| Demo | Grabación 15–20 min (Fase 3) |
+## Deploy (Render)
 
-## Comandos
+Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 
-| Comando | Descripción |
+**Production URL:** `_PENDING_` (paste after Render deploy)
+
+## Commands
+
+| Command | Description |
 |---------|-------------|
 | `npm run dev` | Dev server |
-| `npm run build` | Build producción |
+| `npm run build` | Production build |
+| `npm test` | Vitest (unit) |
+| `npm run test:e2e` | Playwright E2E |
 | `npm run lint` | ESLint |
-| `supabase db push --linked` | Aplicar migrations |
-| `supabase functions deploy <name>` | Deploy Edge Function |
+| `npm run db:push` | Supabase migrations |
+| `npm run functions:deploy` | Edge Functions admin + ai-gemini |
 
-## Seguridad
+## Capstone deliverables
 
-- RLS multi-tenant por `empresa_id`
-- Service role solo en Edge Functions
-- API keys de IA nunca en el bundle cliente
-- Escaneo de secretos con gitleaks antes de push
+| Deliverable | Location |
+|-------------|----------|
+| Repository | GitHub + `quantic-grader` |
+| Deploy | Render — URL above |
+| Data guide | [docs/DATA.md](./docs/DATA.md) |
+| Demo script | [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md) |
+| Task board | [docs/TRELLO.md](./docs/TRELLO.md) |
+| Design & Testing | [docs/DESIGN_AND_TESTING.md](./docs/DESIGN_AND_TESTING.md) |
 
-## Licencia
+## License
 
-Proyecto académico — MSSE Capstone. Código desarrollado como refactor independiente para fines educativos.
+Academic MSSE Capstone project — independent product **LogiPulse Analytics**.

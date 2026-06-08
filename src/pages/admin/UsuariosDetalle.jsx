@@ -4,8 +4,7 @@ import { ArrowLeft, Save, Eye, EyeOff, ToggleLeft, ToggleRight, Sparkles, Copy, 
 import { getPerfilById, updatePerfil, updateUsuarioPassword, updateUsuarioEmail, getAuthUserById, getEmpresas } from '../../lib/storage'
 import { useToast } from '../../components/ui/Toast'
 import { MODULE_LABELS } from '../../data/mockData'
-
-const TODOS_LOS_MODULOS = ['FIN', 'MKT', 'DO', 'LGL']
+import { ALL_MODULE_IDS } from '../../config/modules'
 
 // Genera contraseña segura: 14 chars con mayús, minús, número y símbolo garantizados.
 function generarPasswordSegura() {
@@ -87,20 +86,20 @@ export default function UsuariosDetalle() {
   if (!usuario || !form) {
     return (
       <div className="p-6">
-        <p className="text-text-muted text-sm">Usuario no encontrado.</p>
+        <p className="text-text-muted text-sm">User not found.</p>
         <button onClick={() => navigate('/admin/usuarios')} className="btn-secondary mt-4">
-          Volver a la lista
+          Back to list
         </button>
       </div>
     )
   }
 
   const empresaSeleccionada = empresas.find(e => e.id === form.empresa_id)
-  const modulosDisponibles  = empresaSeleccionada?.modulos_habilitados ?? TODOS_LOS_MODULOS
+  const modulosDisponibles  = empresaSeleccionada?.modulos_habilitados ?? ALL_MODULE_IDS
 
   const handleEmpresaChange = (empresaId) => {
     const empresa     = empresas.find(e => e.id === empresaId)
-    const habilitados = empresa?.modulos_habilitados ?? TODOS_LOS_MODULOS
+    const habilitados = empresa?.modulos_habilitados ?? ALL_MODULE_IDS
     setForm(p => ({
       ...p,
       empresa_id:        empresaId,
@@ -120,14 +119,14 @@ export default function UsuariosDetalle() {
 
   const handleSave = async () => {
     const e = {}
-    if (!form.nombre.trim()) e.nombre = 'El nombre es obligatorio.'
-    if (!form.email.trim())  e.email  = 'El correo es obligatorio.'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Correo no válido.'
-    if (form.password && form.password.length < 6) e.password = 'Mínimo 6 caracteres.'
-    if (form.modulos_asignados.length === 0) e.modulos = 'Asigna al menos un módulo.'
+    if (!form.nombre.trim()) e.nombre = 'Name is required.'
+    if (!form.email.trim())  e.email  = 'Email is required.'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Invalid email.'
+    if (form.password && form.password.length < 6) e.password = 'Minimum 6 characters.'
+    if (form.modulos_asignados.length === 0) e.modulos = 'Assign at least one module.'
     if (Object.keys(e).length > 0) {
       setErrors(e)
-      toast.warning('Corrige los campos marcados.')
+      toast.warning('Fix the highlighted fields.')
       return
     }
 
@@ -143,14 +142,14 @@ export default function UsuariosDetalle() {
 
     if (profileError) {
       setSaving(false)
-      toast.error('Error al actualizar el perfil.')
+      toast.error('Failed to update profile.')
       return
     }
 
     const { error: emailError } = await updateUsuarioEmail(id, form.email.trim().toLowerCase())
     if (emailError) {
       setSaving(false)
-      toast.error('Perfil guardado, pero no se pudo actualizar el correo.')
+      toast.error('Profile saved, but email could not be updated.')
       return
     }
 
@@ -159,14 +158,14 @@ export default function UsuariosDetalle() {
       const { error: passError } = await updateUsuarioPassword(id, form.password)
       if (passError) {
         setSaving(false)
-        toast.error('Perfil guardado, pero no se pudo cambiar la contraseña.')
+        toast.error('Profile saved, but password could not be changed.')
         return
       }
       passwordCambiada = form.password
     }
 
     setSaving(false)
-    toast.success('Usuario actualizado correctamente')
+    toast.success('User updated successfully')
 
     if (passwordCambiada) {
       // Mostrar modal one-time con la nueva contraseña antes de navegar
@@ -191,7 +190,7 @@ export default function UsuariosDetalle() {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     } catch {
-      toast.error('No se pudo copiar al portapapeles.')
+      toast.error('Could not copy to clipboard.')
     }
   }
 
@@ -207,7 +206,7 @@ export default function UsuariosDetalle() {
         <button
           onClick={() => navigate('/admin/usuarios')}
           className="text-text-muted hover:text-text-primary transition-colors"
-          aria-label="Volver"
+          aria-label="Back"
         >
           <ArrowLeft size={18} />
         </button>
@@ -222,7 +221,7 @@ export default function UsuariosDetalle() {
         {/* Nombre + Apellido */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="label">Nombre <span className="text-error">*</span></label>
+            <label className="label">First name <span className="text-error">*</span></label>
             <input
               type="text"
               className={`input ${errors.nombre ? 'border-error' : ''}`}
@@ -232,7 +231,7 @@ export default function UsuariosDetalle() {
             {errors.nombre && <p className="text-error text-xs mt-1">{errors.nombre}</p>}
           </div>
           <div>
-            <label className="label">Apellido</label>
+            <label className="label">Last name</label>
             <input
               type="text"
               className="input"
@@ -244,7 +243,7 @@ export default function UsuariosDetalle() {
 
         {/* Email */}
         <div>
-          <label className="label">Correo electrónico <span className="text-error">*</span></label>
+          <label className="label">Email <span className="text-error">*</span></label>
           <input
             type="email"
             className={`input ${errors.email ? 'border-error' : ''}`}
@@ -257,21 +256,21 @@ export default function UsuariosDetalle() {
         {/* Contraseña (opcional) */}
         <div>
           <div className="flex items-center justify-between mb-1">
-            <label className="label !mb-0">Nueva contraseña</label>
+            <label className="label !mb-0">New password</label>
             <button
               type="button"
               onClick={handleGenerarPassword}
               className="text-xs font-medium text-accent hover:text-accent/80 transition-colors flex items-center gap-1.5"
             >
               <Sparkles size={13} />
-              Generar segura
+              Generate secure
             </button>
           </div>
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
               className={`input pr-10 ${errors.password ? 'border-error' : ''}`}
-              placeholder="Dejar vacío para no cambiar"
+              placeholder="Leave blank to keep unchanged"
               value={form.password}
               onChange={e => { setForm(p => ({ ...p, password: e.target.value })); setErrors(p => ({ ...p, password: undefined })) }}
               autoComplete="new-password"
@@ -281,26 +280,26 @@ export default function UsuariosDetalle() {
               onClick={() => setShowPassword(s => !s)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary transition-colors"
               tabIndex={-1}
-              aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
           </div>
           {errors.password && <p className="text-error text-xs mt-1">{errors.password}</p>}
           <p className="text-text-muted text-xs mt-1.5">
-            Por seguridad la contraseña actual no se puede consultar. Genera una nueva y compártela con el usuario.
+            For security, the current password cannot be viewed. Generate a new one and share it with the user.
           </p>
         </div>
 
         {/* Empresa */}
         <div>
-          <label className="label">Empresa</label>
+          <label className="label">Company</label>
           <select
             className="input"
             value={form.empresa_id ?? ''}
             onChange={e => handleEmpresaChange(e.target.value)}
           >
-            <option value="">Sin empresa asignada</option>
+            <option value="">No company assigned</option>
             {empresas.map(e => (
               <option key={e.id} value={e.id}>{e.nombre}</option>
             ))}
@@ -309,7 +308,7 @@ export default function UsuariosDetalle() {
 
         {/* Módulos */}
         <div>
-          <label className="label">Módulos asignados <span className="text-error">*</span></label>
+          <label className="label">Assigned modules <span className="text-error">*</span></label>
           <div className="flex flex-wrap gap-2 mt-1">
             {modulosDisponibles.map(mod => (
               <button
@@ -336,7 +335,7 @@ export default function UsuariosDetalle() {
             type="button"
             onClick={() => setForm(p => ({ ...p, activo: !p.activo }))}
             className="text-accent"
-            aria-label="Alternar estado"
+            aria-label="Toggle status"
           >
             {form.activo
               ? <ToggleRight size={28} className="text-success" />
@@ -344,21 +343,21 @@ export default function UsuariosDetalle() {
             }
           </button>
           <p className="text-text-primary text-sm font-medium">
-            Estado: {form.activo ? 'Activo' : 'Inactivo'}
+            Status: {form.activo ? 'Active' : 'Inactive'}
           </p>
         </div>
 
         {/* Botones */}
         <div className="flex justify-end gap-3 pt-2 border-t border-border">
           <button type="button" onClick={() => navigate('/admin/usuarios')} className="btn-secondary" disabled={saving}>
-            Cancelar
+            Cancel
           </button>
           <button onClick={handleSave} disabled={saving} className="btn-primary flex items-center gap-2">
             {saving
               ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               : <Save size={15} />
             }
-            Guardar cambios
+            Save changes
           </button>
         </div>
       </div>
@@ -376,23 +375,23 @@ export default function UsuariosDetalle() {
               <div className="flex items-center gap-2">
                 <ShieldAlert size={20} className="text-accent" />
                 <h3 id="reveal-title" className="text-text-primary font-bold text-base">
-                  Nueva contraseña generada
+                  New password generated
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={handleCerrarReveal}
                 className="text-text-muted hover:text-text-primary"
-                aria-label="Cerrar"
+                aria-label="Close"
               >
                 <X size={18} />
               </button>
             </div>
 
             <p className="text-text-muted text-xs leading-relaxed">
-              Esta es la <strong className="text-text-primary">única vez</strong> que verás esta
-              contraseña. Cópiala ahora y compártela con el usuario por un canal seguro. Una vez
-              cerrada esta ventana, no se podrá recuperar — tendrás que generar otra.
+              This is the <strong className="text-text-primary">only time</strong> you will see this
+              password. Copy it now and share it with the user through a secure channel. Once
+              you close this window, it cannot be recovered — you will need to generate another.
             </p>
 
             <div className="flex items-center gap-2 bg-bg-tertiary rounded-lg p-3 border border-border">
@@ -409,7 +408,7 @@ export default function UsuariosDetalle() {
                 }`}
               >
                 {copiado ? <Check size={13} /> : <Copy size={13} />}
-                {copiado ? 'Copiado' : 'Copiar'}
+                {copiado ? 'Copied' : 'Copy'}
               </button>
             </div>
 
@@ -419,7 +418,7 @@ export default function UsuariosDetalle() {
                 onClick={handleCerrarReveal}
                 className="btn-primary"
               >
-                Entendido, ya la guardé
+                Got it, I saved it
               </button>
             </div>
           </div>

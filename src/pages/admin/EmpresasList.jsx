@@ -1,23 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Search, Eye, Edit, Power, Building2 } from 'lucide-react'
+import { Plus, Search, Edit, Power, Building2 } from 'lucide-react'
 import { getEmpresas, toggleEmpresaEstado } from '../../lib/storage'
 import { MODULE_LABELS } from '../../data/mockData'
+import { ALL_MODULE_IDS } from '../../config/modules'
 import { useToast } from '../../components/ui/Toast'
-import Badge from '../../components/ui/Badge'
+import StatusBadge from '../../components/ui/StatusBadge'
+import DataTable from '../../components/ui/DataTable'
 import EmptyState from '../../components/ui/EmptyState'
-
-const TODOS_LOS_MODULOS = ['FIN', 'MKT', 'DO', 'LGL']
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.05 } },
-}
-const rowVariants = {
-  hidden:   { opacity: 0, y: 8 },
-  visible:  { opacity: 1, y: 0, transition: { duration: 0.18 } },
-}
 
 export default function EmpresasList() {
   const navigate = useNavigate()
@@ -30,9 +20,15 @@ export default function EmpresasList() {
   const [filtroModulo, setFiltroModulo]   = useState('todos')
 
   const cargar = async () => {
-    const data = await getEmpresas()
-    setEmpresas(data)
-    setLoading(false)
+    try {
+      const data = await getEmpresas()
+      setEmpresas(data)
+    } catch (err) {
+      console.error('[EmpresasList]', err)
+      toast.error('Could not load companies. Check Edge Functions and superadmin profile.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => { cargar() }, [])
@@ -41,7 +37,7 @@ export default function EmpresasList() {
     const actualizada = await toggleEmpresaEstado(id)
     await cargar()
     const nuevoEstado = actualizada?.estado ?? (estadoActual === 'activa' ? 'inactiva' : 'activa')
-    toast.info(`${nombreEmpresa}: ${nuevoEstado === 'activa' ? 'empresa activada' : 'empresa desactivada'}`)
+    toast.info(`${nombreEmpresa}: ${nuevoEstado === 'activa' ? 'company activated' : 'company deactivated'}`)
   }
 
   const empresasFiltradas = empresas.filter(e => {
@@ -65,8 +61,30 @@ export default function EmpresasList() {
 
   const sinDatos = empresas.length === 0
 
+  const columns = [
+    { key: 'nombre', label: 'Company', render: e => (
+      <div>
+        <p className="font-semibold">{e.nombre}</p>
+        <p className="text-xs text-text-muted">{e.ciudad}</p>
+      </div>
+    )},
+    { key: 'industria', label: 'Industry', render: e => e.industria ?? '—' },
+    { key: 'modulos', label: 'Modules', render: e => (e.modulos_habilitados ?? []).map(m => MODULE_LABELS[m] ?? m).join(', ') },
+    { key: 'estado', label: 'Status', render: e => (
+      <StatusBadge variant={e.estado === 'activa' ? 'success' : 'neutral'} dot>
+        {e.estado === 'activa' ? 'Active' : 'Inactive'}
+      </StatusBadge>
+    )},
+    { key: 'acciones', label: '', render: e => (
+      <div className="flex justify-end gap-1">
+        <button type="button" onClick={() => navigate(`/admin/empresas/${e.id}`)} className="btn-ghost p-2" title="Edit"><Edit size={14} /></button>
+        <button type="button" onClick={() => handleToggle(e.id, e.nombre, e.estado)} className="btn-ghost p-2" title="Toggle"><Power size={14} /></button>
+      </div>
+    )},
+  ]
+
   return (
-    <div className="p-6 lg:p-8 space-y-6">
+    <div className="space-y-6">
       {/* Barra de acciones */}
       <div className="flex flex-wrap items-center gap-3 justify-between">
         <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
@@ -74,20 +92,20 @@ export default function EmpresasList() {
             <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
             <input
               type="text"
-              placeholder="Buscar empresa..."
+              placeholder="Search companies..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               className="input pl-10 w-64"
             />
           </div>
           <select value={filtroEstado} onChange={(e) => setFiltroEstado(e.target.value)} className="input w-44">
-            <option value="todas">Todos los estados</option>
-            <option value="activa">Activa</option>
-            <option value="inactiva">Inactiva</option>
+            <option value="todas">All statuses</option>
+            <option value="activa">Active</option>
+            <option value="inactiva">Inactive</option>
           </select>
           <select value={filtroModulo} onChange={(e) => setFiltroModulo(e.target.value)} className="input w-48">
-            <option value="todos">Todos los módulos</option>
-            {TODOS_LOS_MODULOS.map(m => (
+            <option value="todos">All modules</option>
+            {ALL_MODULE_IDS.map(m => (
               <option key={m} value={m}>{MODULE_LABELS[m]}</option>
             ))}
           </select>
@@ -97,112 +115,31 @@ export default function EmpresasList() {
           className="btn-primary flex items-center gap-2 shrink-0"
         >
           <Plus size={15} strokeWidth={2.5} />
-          Nueva empresa
+          New company
         </button>
       </div>
 
       {sinDatos ? (
         <EmptyState
           icon={Building2}
-          title="Sin empresas registradas"
-          description="Agrega la primera empresa para comenzar."
-          ctaLabel="Nueva empresa"
+          title="No companies registered"
+          description="Add the first company to get started."
+          ctaLabel="New company"
           onCta={() => navigate('/admin/empresas/nueva')}
         />
       ) : empresasFiltradas.length === 0 ? (
         <EmptyState
           icon={Building2}
-          title="Sin resultados"
-          description="No se encontraron empresas con los filtros aplicados."
-          ctaLabel="Limpiar filtros"
+          title="No results"
+          description="No companies matched the applied filters."
+          ctaLabel="Clear filters"
           onCta={() => { setBusqueda(''); setFiltroEstado('todas'); setFiltroModulo('todos') }}
         />
       ) : (
-        <div className="card p-0 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Empresa</th>
-                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Industria</th>
-                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Módulos</th>
-                  <th className="text-center px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Estado</th>
-                  <th className="text-right px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Acciones</th>
-                </tr>
-              </thead>
-              <motion.tbody variants={containerVariants} initial="hidden" animate="visible">
-                <AnimatePresence>
-                  {empresasFiltradas.map((empresa) => (
-                    <motion.tr
-                      key={empresa.id}
-                      variants={rowVariants}
-                      layout
-                      className="border-b border-border last:border-0 hover:bg-bg-tertiary/40 transition-colors"
-                    >
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-pastel-lavender flex items-center justify-center shrink-0">
-                            <Building2 size={16} className="text-tone-lavender" />
-                          </div>
-                          <div>
-                            <p className="text-text-primary font-semibold">{empresa.nombre}</p>
-                            <p className="text-text-muted text-xs mt-0.5">{empresa.ciudad}</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-4 text-text-secondary text-sm">{empresa.industria ?? '—'}</td>
-                      <td className="px-4 py-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {(empresa.modulos_habilitados ?? []).map(m => (
-                            <Badge key={m} label={m} variant="lavender" size="sm" />
-                          ))}
-                        </div>
-                      </td>
-                      <td className="px-4 py-4 text-center">
-                        <Badge
-                          label={empresa.estado === 'activa' ? 'Activa' : 'Inactiva'}
-                          variant={empresa.estado === 'activa' ? 'mint' : 'default'}
-                        />
-                      </td>
-                      <td className="px-6 py-4 text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => navigate(`/admin/empresas/${empresa.id}`)}
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-accent hover:bg-accent-light transition-all"
-                            title="Editar"
-                          >
-                            <Edit size={14} />
-                          </button>
-                          <button
-                            onClick={() => navigate(`/admin/empresas/${empresa.id}`)}
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-tone-blue hover:bg-pastel-blue transition-all"
-                            title="Ver usuarios"
-                          >
-                            <Eye size={14} />
-                          </button>
-                          <button
-                            onClick={() => handleToggle(empresa.id, empresa.nombre, empresa.estado)}
-                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                              empresa.estado === 'activa'
-                                ? 'text-text-muted hover:text-error hover:bg-error-bg'
-                                : 'text-text-muted hover:text-success hover:bg-success-bg'
-                            }`}
-                            title={empresa.estado === 'activa' ? 'Desactivar' : 'Activar'}
-                          >
-                            <Power size={14} />
-                          </button>
-                        </div>
-                      </td>
-                    </motion.tr>
-                  ))}
-                </AnimatePresence>
-              </motion.tbody>
-            </table>
-          </div>
-          <div className="px-6 py-3 border-t border-border text-xs text-text-muted">
-            {empresasFiltradas.length} {empresasFiltradas.length === 1 ? 'empresa' : 'empresas'} encontradas
-          </div>
-        </div>
+        <>
+          <DataTable columns={columns} rows={empresasFiltradas} emptyMessage="No results" keyField="id" />
+          <p className="text-xs text-text-muted">{empresasFiltradas.length} companies</p>
+        </>
       )}
     </div>
   )

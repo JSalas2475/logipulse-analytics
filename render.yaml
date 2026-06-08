@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: logipulse-analytics
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_SUPERADMIN_EMAIL
+        sync: false
+      - key: VITE_API_URL
+        sync: false

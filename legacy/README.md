@@ -1,10 +1,14 @@
 # Legacy Integrations (Excluded)
 
-Estas integraciones pertenecen al codebase original y **no forman parte de LogiPulse Analytics**.
+Código heredado del ZIP original — **no forma parte de LogiPulse Analytics**.
 
-| Carpeta | Descripción | Estado |
-|---------|-------------|--------|
-| `canvas-sync/` | Sync Canvas LMS → pendientes | Excluido del producto Capstone |
-| `jira-sync/` | Sync Jira → pendientes | Excluido del producto Capstone |
+| Carpeta | Estado |
+|---------|--------|
+| `canvas-sync/` | Excluido (gitignored) |
+| `jira-sync/` | Excluido (gitignored) |
+| `src/pages/marketing/` | Eliminado en Fase 2 |
+| `src/pages/team/`, `personal/`, `do/` | Eliminado en Fase 2 |
 
-Los workflows de GitHub Actions asociados fueron eliminados. El CI del producto vive en `.github/workflows/ci.yml`.
+El producto activo solo incluye módulos logísticos: Control Tower, Freight Audit, Risk & Compliance, Data Pipeline, LogiPulse AI e Integraciones TMS/WMS/EDI.
+
+CI del Capstone: `.github/workflows/ci.yml`

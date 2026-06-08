@@ -2,6 +2,8 @@ import { RouterProvider } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './components/ui/Toast'
+import EnvSetupScreen from './components/EnvSetupScreen'
+import { isSupabaseConfigured } from './lib/supabase'
 import { router } from './router'
 
 /**
@@ -13,6 +15,14 @@ import { router } from './router'
  *   RouterProvider → rutas
  */
 export default function App() {
+  if (!isSupabaseConfigured) {
+    return (
+      <ThemeProvider>
+        <EnvSetupScreen />
+      </ThemeProvider>
+    )
+  }
+
   return (
     <ThemeProvider>
       <AuthProvider>

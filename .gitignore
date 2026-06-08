@@ -51,6 +51,8 @@ Thumbs.db
 # ─────────────────────────────────────────────
 .cache
 coverage
+test-results/
+playwright-report/
 *.tsbuildinfo
 
 # ─────────────────────────────────────────────

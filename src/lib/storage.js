@@ -17,8 +17,12 @@ import { adminEmpresas, adminUsuarios } from './adminApi'
 export async function getEmpresas() {
   try {
     return await adminEmpresas.list()
-  } catch {
-    return []
+  } catch (edgeErr) {
+    // Edge Functions no desplegadas → fallback RLS (superadmin en tabla usuarios)
+    console.warn('[storage] admin-empresas no disponible, usando query directa:', edgeErr.message)
+    const { data, error } = await supabase.from('empresas').select('*').order('nombre')
+    if (error) throw error
+    return data ?? []
   }
 }
 

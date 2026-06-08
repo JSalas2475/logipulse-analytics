@@ -1,9 +1,14 @@
-project_id = "yyjfoyozdedspyshocnj"
+# Tu proyecto Supabase (Capstone). Se actualiza al ejecutar:
+#   supabase link --project-ref <TU_PROJECT_REF>
+project_id = "irsjhsociymfuifwsdah"
 
 [functions.admin-empresas]
 verify_jwt = true
 
 [functions.admin-usuarios]
+verify_jwt = true
+
+[functions.ai-gemini]
 verify_jwt = true
 
 [functions.ai-claude]

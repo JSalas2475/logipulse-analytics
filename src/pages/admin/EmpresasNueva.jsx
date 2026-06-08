@@ -4,14 +4,12 @@ import { ArrowLeft, Save, ToggleLeft, ToggleRight } from 'lucide-react'
 import { useToast } from '../../components/ui/Toast'
 import { saveEmpresa } from '../../lib/storage'
 import { MODULE_LABELS } from '../../data/mockData'
+import { ALL_MODULE_IDS } from '../../config/modules'
 import DropZone from '../../components/ui/DropZone'
-
-const TODOS_LOS_MODULOS = ['FIN', 'MKT', 'DO', 'LGL']
-
 const INDUSTRIAS = [
-  'Consultoría', 'Construcción', 'Farmacéutica', 'Manufactura',
-  'Servicios Financieros', 'Tecnología', 'Transporte y Logística',
-  'Retail', 'Educación', 'Salud', 'Otro',
+  'Consulting', 'Construction', 'Pharmaceutical', 'Manufacturing',
+  'Financial Services', 'Technology', 'Transportation & Logistics',
+  'Retail', 'Education', 'Healthcare', 'Other',
 ]
 
 export default function EmpresasNueva() {
@@ -43,9 +41,9 @@ export default function EmpresasNueva() {
 
   const validate = () => {
     const e = {}
-    if (!form.nombre.trim())  e.nombre  = 'El nombre es obligatorio.'
-    if (!form.ciudad.trim())  e.ciudad  = 'La ciudad es obligatoria.'
-    if (form.modulos_habilitados.length === 0) e.modulos = 'Selecciona al menos un módulo.'
+    if (!form.nombre.trim())  e.nombre  = 'Name is required.'
+    if (!form.ciudad.trim())  e.ciudad  = 'City is required.'
+    if (form.modulos_habilitados.length === 0) e.modulos = 'Select at least one module.'
     return e
   }
 
@@ -54,7 +52,7 @@ export default function EmpresasNueva() {
     const e2 = validate()
     if (Object.keys(e2).length > 0) {
       setErrors(e2)
-      toast.warning('Corrige los campos marcados antes de continuar.')
+      toast.warning('Fix the highlighted fields before continuing.')
       return
     }
 
@@ -72,11 +70,11 @@ export default function EmpresasNueva() {
     setSaving(false)
 
     if (error) {
-      toast.error('Error al crear la empresa.')
+      toast.error('Failed to create company.')
       return
     }
 
-    toast.success('Empresa creada correctamente')
+    toast.success('Company created successfully')
     navigate('/admin/empresas')
   }
 
@@ -86,13 +84,13 @@ export default function EmpresasNueva() {
         <button
           onClick={() => navigate('/admin/empresas')}
           className="text-text-muted hover:text-text-primary transition-colors"
-          aria-label="Volver"
+          aria-label="Back"
         >
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h2 className="text-xl font-bold text-text-primary">Nueva empresa</h2>
-          <p className="text-text-muted text-xs mt-0.5">Registra una nueva empresa en la plataforma</p>
+          <h2 className="text-xl font-bold text-text-primary">New company</h2>
+          <p className="text-text-muted text-xs mt-0.5">Register a new company on the platform</p>
         </div>
       </div>
 
@@ -101,22 +99,22 @@ export default function EmpresasNueva() {
         {/* Nombre + Ciudad */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="label">Nombre de la empresa <span className="text-error">*</span></label>
+            <label className="label">Company name <span className="text-error">*</span></label>
             <input
               type="text"
               className={`input ${errors.nombre ? 'border-error focus:border-error focus:ring-error' : ''}`}
-              placeholder="Ej. Grupo Comercial MX"
+              placeholder="e.g. Commercial Group MX"
               value={form.nombre}
               onChange={e => { setForm(p => ({ ...p, nombre: e.target.value })); setErrors(p => ({ ...p, nombre: undefined })) }}
             />
             {errors.nombre && <p className="text-error text-xs mt-1">{errors.nombre}</p>}
           </div>
           <div>
-            <label className="label">Ciudad / Ubicación <span className="text-error">*</span></label>
+            <label className="label">City / Location <span className="text-error">*</span></label>
             <input
               type="text"
               className={`input ${errors.ciudad ? 'border-error focus:border-error focus:ring-error' : ''}`}
-              placeholder="Ej. Monterrey, N.L."
+              placeholder="e.g. Monterrey, N.L."
               value={form.ciudad}
               onChange={e => { setForm(p => ({ ...p, ciudad: e.target.value })); setErrors(p => ({ ...p, ciudad: undefined })) }}
             />
@@ -126,22 +124,22 @@ export default function EmpresasNueva() {
 
         {/* Industria */}
         <div>
-          <label className="label">Industria</label>
+          <label className="label">Industry</label>
           <select
             className="input"
             value={form.industria}
             onChange={e => setForm(p => ({ ...p, industria: e.target.value }))}
           >
-            <option value="">Selecciona una industria</option>
+            <option value="">Select an industry</option>
             {INDUSTRIAS.map(i => <option key={i} value={i}>{i}</option>)}
           </select>
         </div>
 
         {/* Módulos habilitados */}
         <div>
-          <label className="label">Módulos habilitados <span className="text-error">*</span></label>
+          <label className="label">Enabled modules <span className="text-error">*</span></label>
           <div className="flex flex-wrap gap-2 mt-1">
-            {TODOS_LOS_MODULOS.map(mod => (
+            {ALL_MODULE_IDS.map(mod => (
               <button
                 key={mod}
                 type="button"
@@ -162,7 +160,7 @@ export default function EmpresasNueva() {
 
         {/* Color primario */}
         <div>
-          <label className="label">Color primario (opcional)</label>
+          <label className="label">Primary color (optional)</label>
           <div className="flex items-center gap-3">
             <input
               type="color"
@@ -177,11 +175,11 @@ export default function EmpresasNueva() {
         {/* Logos */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <DropZone
-            label="Logo — tema oscuro"
+            label="Logo — dark theme"
             onFile={file => setForm(p => ({ ...p, logo_dark: file }))}
           />
           <DropZone
-            label="Logo — tema claro"
+            label="Logo — light theme"
             onFile={file => setForm(p => ({ ...p, logo_light: file }))}
           />
         </div>
@@ -192,7 +190,7 @@ export default function EmpresasNueva() {
             type="button"
             onClick={() => setForm(p => ({ ...p, estado: p.estado === 'activa' ? 'inactiva' : 'activa' }))}
             className="text-accent"
-            aria-label="Alternar estado"
+            aria-label="Toggle status"
           >
             {form.estado === 'activa'
               ? <ToggleRight size={28} className="text-success" />
@@ -201,12 +199,12 @@ export default function EmpresasNueva() {
           </button>
           <div>
             <p className="text-text-primary text-sm font-medium">
-              Estado: {form.estado === 'activa' ? 'Activa' : 'Inactiva'}
+              Status: {form.estado === 'activa' ? 'Active' : 'Inactive'}
             </p>
             <p className="text-text-muted text-xs">
               {form.estado === 'activa'
-                ? 'Los usuarios de esta empresa podrán iniciar sesión.'
-                : 'Los usuarios de esta empresa no podrán acceder.'}
+                ? 'Users from this company will be able to sign in.'
+                : 'Users from this company will not be able to access the platform.'}
             </p>
           </div>
         </div>
@@ -214,14 +212,14 @@ export default function EmpresasNueva() {
         {/* Botones */}
         <div className="flex justify-end gap-3 pt-2 border-t border-border">
           <button type="button" onClick={() => navigate('/admin/empresas')} className="btn-secondary" disabled={saving}>
-            Cancelar
+            Cancel
           </button>
           <button type="submit" disabled={saving} className="btn-primary flex items-center gap-2">
             {saving
               ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               : <Save size={15} />
             }
-            Crear empresa
+            Create company
           </button>
         </div>
       </form>

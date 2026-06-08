@@ -56,6 +56,8 @@ export const MODULE_LABELS = {
   FIN: 'Freight Audit',
   LGL: 'Risk & Compliance',
   DPM: 'Data Pipeline',
+  ia: 'LogiPulse AI',
+  integraciones: 'Integraciones',
 }
 
 export const ROL_LABELS = {

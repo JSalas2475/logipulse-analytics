@@ -51,12 +51,12 @@ export default function UsuariosList() {
   const handleToggle = async (id, nombre, activo) => {
     await toggleUsuarioEstado(id)
     await cargar()
-    toast.info(`${nombre}: ${!activo ? 'usuario activado' : 'usuario desactivado'}`)
+    toast.info(`${nombre}: ${!activo ? 'user activated' : 'user deactivated'}`)
   }
 
   const pedirEliminar = (usuario) => {
     if (usuario.id === session?.id) {
-      toast.error('No puedes eliminar tu propia cuenta.')
+      toast.error('You cannot delete your own account.')
       return
     }
     setModalEliminar({ id: usuario.id, nombre: usuario.nombre })
@@ -68,9 +68,9 @@ export default function UsuariosList() {
     const { error } = await eliminarUsuario(modalEliminar.id)
     setEliminando(false)
     if (error) {
-      toast.error('Error al eliminar el usuario.')
+      toast.error('Failed to delete user.')
     } else {
-      toast.success('Usuario eliminado correctamente.')
+      toast.success('User deleted successfully.')
       setModalEliminar(null)
       await cargar()
     }
@@ -110,7 +110,7 @@ export default function UsuariosList() {
             <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
             <input
               type="text"
-              placeholder="Buscar usuario..."
+              placeholder="Search users..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               className="input pl-10 w-60"
@@ -118,17 +118,17 @@ export default function UsuariosList() {
           </div>
 
           <select value={filtroEmpresa} onChange={(e) => setFiltroEmpresa(e.target.value)} className="input w-52">
-            <option value="todas">Todas las empresas</option>
-            <option value="liquid">Plataforma (interno)</option>
+            <option value="todas">All companies</option>
+            <option value="liquid">Platform (internal)</option>
             {empresas.map(e => (
               <option key={e.id} value={e.id}>{e.nombre}</option>
             ))}
           </select>
 
           <select value={filtroEstado} onChange={(e) => setFiltroEstado(e.target.value)} className="input w-40">
-            <option value="todos">Todos</option>
-            <option value="activo">Activo</option>
-            <option value="inactivo">Inactivo</option>
+            <option value="todos">All</option>
+            <option value="activo">Active</option>
+            <option value="inactivo">Inactive</option>
           </select>
         </div>
 
@@ -137,24 +137,24 @@ export default function UsuariosList() {
           className="btn-primary flex items-center gap-2 shrink-0"
         >
           <Plus size={15} strokeWidth={2.5} />
-          Nuevo usuario
+          New user
         </button>
       </div>
 
       {sinDatos ? (
         <EmptyState
           icon={Users}
-          title="Sin usuarios registrados"
-          description="Agrega el primer usuario para comenzar."
-          ctaLabel="Nuevo usuario"
+          title="No users registered"
+          description="Add the first user to get started."
+          ctaLabel="New user"
           onCta={() => navigate('/admin/usuarios/nuevo')}
         />
       ) : usuariosFiltrados.length === 0 ? (
         <EmptyState
           icon={Users}
-          title="Sin resultados"
-          description="No se encontraron usuarios con los filtros aplicados."
-          ctaLabel="Limpiar filtros"
+          title="No results"
+          description="No users matched the applied filters."
+          ctaLabel="Clear filters"
           onCta={() => { setBusqueda(''); setFiltroEmpresa('todas'); setFiltroEstado('todos') }}
         />
       ) : (
@@ -163,12 +163,12 @@ export default function UsuariosList() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Nombre</th>
-                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Rol</th>
-                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Empresa</th>
-                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Módulos</th>
-                  <th className="text-center px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Estado</th>
-                  <th className="text-right px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Acciones</th>
+                  <th className="text-left px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Name</th>
+                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Role</th>
+                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Company</th>
+                  <th className="text-left px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Modules</th>
+                  <th className="text-center px-4 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Status</th>
+                  <th className="text-right px-6 py-4 text-text-muted font-semibold text-xs uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <motion.tbody variants={containerVariants} initial="hidden" animate="visible">
@@ -212,7 +212,7 @@ export default function UsuariosList() {
                         </td>
                         <td className="px-4 py-4 text-center">
                           <Badge
-                            label={usuario.activo ? 'Activo' : 'Inactivo'}
+                            label={usuario.activo ? 'Active' : 'Inactive'}
                             variant={usuario.activo ? 'mint' : 'default'}
                           />
                         </td>
@@ -221,7 +221,7 @@ export default function UsuariosList() {
                             <button
                               onClick={() => navigate(`/admin/usuarios/${usuario.id}`)}
                               className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-accent hover:bg-accent-light transition-all"
-                              title="Editar"
+                              title="Edit"
                             >
                               <Edit size={14} />
                             </button>
@@ -232,14 +232,14 @@ export default function UsuariosList() {
                                   ? 'text-text-muted hover:text-error hover:bg-error-bg'
                                   : 'text-text-muted hover:text-success hover:bg-success-bg'
                               }`}
-                              title={usuario.activo ? 'Desactivar' : 'Activar'}
+                              title={usuario.activo ? 'Deactivate' : 'Activate'}
                             >
                               <Power size={14} />
                             </button>
                             <button
                               onClick={() => pedirEliminar(usuario)}
                               className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-error hover:bg-error-bg transition-all"
-                              title="Eliminar"
+                              title="Delete"
                             >
                               <Trash2 size={14} />
                             </button>
@@ -253,7 +253,7 @@ export default function UsuariosList() {
             </table>
           </div>
           <div className="px-5 py-3 border-t border-border bg-bg-tertiary/30 text-xs text-text-muted">
-            {usuariosFiltrados.length} {usuariosFiltrados.length === 1 ? 'usuario' : 'usuarios'} encontrados
+            {usuariosFiltrados.length} {usuariosFiltrados.length === 1 ? 'user' : 'users'} found
           </div>
         </div>
       )}
@@ -261,13 +261,13 @@ export default function UsuariosList() {
       <Modal
         open={modalEliminar !== null}
         onClose={() => setModalEliminar(null)}
-        title="Eliminar usuario"
+        title="Delete user"
         size="sm"
       >
         <p className="text-text-secondary text-sm mb-6">
-          ¿Estás seguro de que deseas eliminar a{' '}
+          Are you sure you want to delete{' '}
           <span className="font-semibold text-text-primary">{modalEliminar?.nombre}</span>?
-          Esta acción no se puede deshacer.
+          This action cannot be undone.
         </p>
         <div className="flex justify-end gap-3">
           <button
@@ -276,7 +276,7 @@ export default function UsuariosList() {
             className="btn-secondary"
             disabled={eliminando}
           >
-            Cancelar
+            Cancel
           </button>
           <button
             type="button"
@@ -285,7 +285,7 @@ export default function UsuariosList() {
             className="px-4 py-2 rounded-md text-sm font-medium bg-error text-white hover:bg-error/90 transition-colors flex items-center gap-2"
           >
             {eliminando && <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
-            Eliminar
+            Delete
           </button>
         </div>
       </Modal>

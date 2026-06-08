@@ -11,8 +11,9 @@ export default {
     extend: {
       // Fuente principal del sistema
       fontFamily: {
-        sans:    ['Outfit', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'system-ui', 'sans-serif'],  // headings
+        sans:    ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+        display: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+        mono:    ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
       // Colores semánticos apuntando a CSS variables
       colors: {

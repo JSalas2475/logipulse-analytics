@@ -12,10 +12,10 @@ export default function NotFound() {
           </div>
         </div>
         <h1 className="text-7xl font-black text-text-primary mb-2">404</h1>
-        <p className="text-text-secondary text-lg mb-1">Página no encontrada</p>
-        <p className="text-text-muted text-sm mb-8">La ruta que buscas no existe en LogiPulse.</p>
+        <p className="text-text-secondary text-lg mb-1">Page not found</p>
+        <p className="text-text-muted text-sm mb-8">The route you are looking for does not exist in LogiPulse.</p>
         <button onClick={() => navigate('/dashboard')} className="btn-primary">
-          Volver al Dashboard
+          Back to home
         </button>
       </div>
     </div>
