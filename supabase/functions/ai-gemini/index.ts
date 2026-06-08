@@ -1,5 +1,6 @@
 // Edge Function: ai-gemini — Google Gemini API proxy
 import { corsHeaders, handleCors, errorResponse, jsonResponse } from '../_shared/cors.ts'
+import { toGeminiRole, parseGeminiResponse } from '../_shared/geminiResponse.ts'
 
 const DEFAULT_MODEL = 'gemini-2.5-flash'
 const DEFAULT_MAX_TOKENS = 2048
@@ -14,10 +15,6 @@ interface ChatRequest {
   messages?: ChatMessage[]
   model?: string
   max_tokens?: number
-}
-
-function toGeminiRole(role: string): 'user' | 'model' {
-  return role === 'assistant' ? 'model' : 'user'
 }
 
 Deno.serve(async (req) => {
@@ -79,17 +76,7 @@ Deno.serve(async (req) => {
       return errorResponse(msg, upstream.status)
     }
 
-    const candidate = data?.candidates?.[0]
-    const finishReason = candidate?.finishReason ?? 'STOP'
-    let text = candidate?.content?.parts
-      ?.filter((p: { thought?: boolean }) => !p.thought)
-      ?.map((p: { text?: string }) => p.text ?? '')
-      .join('')
-      .trim() ?? ''
-
-    if (finishReason === 'MAX_TOKENS' && text) {
-      text += '\n\n[Response truncated — try a shorter question.]'
-    }
+    const { text, finishReason } = parseGeminiResponse(data)
 
     return jsonResponse({ content: [{ text }], finishReason })
   } catch (err) {

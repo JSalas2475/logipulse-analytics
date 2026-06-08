@@ -60,17 +60,25 @@ Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 | `npm run lint` | ESLint |
 | `npm run db:push` | Supabase migrations |
 | `npm run functions:deploy` | Edge Functions admin + ai-gemini |
+| `npm run snowflake:etl` | Redwood Snowflake → personal warehouse |
+| `npm run snowflake:sync` | Personal Snowflake → Supabase ops tables |
 
 ## Capstone deliverables
 
 | Deliverable | Location |
 |-------------|----------|
-| Repository | GitHub + `quantic-grader` |
+| Repository | [github.com/JSalas2475/logipulse-analytics](https://github.com/JSalas2475/logipulse-analytics) + invite `quantic-grader` ([SUBMISSION.md](./docs/SUBMISSION.md)) |
 | Deploy | [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
+| Task board (Trello) | _Paste your board URL here_ — setup: [docs/TRELLO_SETUP.md](./docs/TRELLO_SETUP.md) |
+| User stories | [docs/USER_STORIES.md](./docs/USER_STORIES.md) |
 | Data guide | [docs/DATA.md](./docs/DATA.md) |
+| Snowflake pipeline | [docs/SNOWFLAKE_PIPELINE.md](./docs/SNOWFLAKE_PIPELINE.md) |
 | Demo script | [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md) |
-| Task board | [docs/TRELLO.md](./docs/TRELLO.md) |
+| Recording guide | [docs/RECORDING.md](./docs/RECORDING.md) |
+| Submission checklist | [docs/SUBMISSION.md](./docs/SUBMISSION.md) |
+| CI secrets | [docs/GITHUB_SECRETS.md](./docs/GITHUB_SECRETS.md) |
 | Design & Testing | [docs/DESIGN_AND_TESTING.md](./docs/DESIGN_AND_TESTING.md) |
+| Task board (markdown) | [docs/TRELLO.md](./docs/TRELLO.md) |
 
 ## License
 

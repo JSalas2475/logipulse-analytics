@@ -2,70 +2,80 @@
 
 MSSE Capstone — Quantic School of Business and Technology
 
-## Pre-requisitos
+## Prerequisites
 
-- App en [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) o localhost
+- App at [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) or localhost
 - Superadmin: `VITE_SUPERADMIN_EMAIL`
-- Usuario analyst asignado a **NorthLine Logistics**
-- `npm run db:push` aplicado (seed demo)
-- `GEMINI_API_KEY` en Supabase (Google AI Studio, free tier)
+- Analyst user assigned to **NorthLine Logistics** or **Redwood Logistics** (after Snowflake sync)
+- `npm run db:push` applied (demo seed)
+- Optional: `npm run snowflake:etl` + `npm run snowflake:sync` for Redwood enterprise data
+- `GEMINI_API_KEY` in Supabase Edge Functions (Google AI Studio, free tier)
+- Solo delivery: you on camera + government ID at start — see [RECORDING.md](./RECORDING.md)
 
 ---
 
-## Guion
+## Script
 
-### 0:00 – 2:00 — Admin y multi-tenancy
+### 0:00 – 0:30 — ID and intro
+
+1. Show government ID to camera
+2. Introduce LogiPulse as an **AI system**: SPA + Gemini + operational snapshot (`aiContextBuilder`)
+
+### 0:30 – 2:30 — Snowflake lineage (optional, recommended for 5/5)
+
+1. Open **Snowsight** on your personal Snowflake account
+2. Show schema `LOGIPULSE_CAPSTONE` — tables synced from Redwood read-only warehouse
+3. Explain: corporate Snowflake → personal warehouse → Supabase sync → Render (no live SF in demo)
+
+### 2:30 – 5:00 — Admin and multi-tenancy
 
 1. Login **superadmin**
-2. **Administración → Empresas** — mostrar NorthLine Logistics, módulos habilitados
-3. **Administración → Usuarios** — mostrar analyst demo
-4. Mencionar: Edge Functions + RLS, credenciales nunca en el cliente
+2. **Admin → Companies** — NorthLine and/or Redwood Logistics, enabled modules
+3. **Admin → Users** — analyst demo user
+4. Mention: Edge Functions + RLS; credentials never in the client bundle
 
-### 2:00 – 5:00 — Control Tower
+### 5:00 – 8:00 — Control Tower + Freight
 
-1. Logout → login **analyst NorthLine**
-2. Sidebar: 6 módulos (Control Tower, Freight, Risk, Pipeline, IA, Integraciones)
-3. **Control Tower** — KPIs OTD, cost/mile, envíos en riesgo, gráfico tendencia
-4. Tabla de envíos at_risk / delayed
+1. Logout → login **analyst**
+2. Sidebar: 6 modules (Control Tower, Freight, Risk, Pipeline, AI, Integrations)
+3. **Control Tower** — OTD KPIs, cost/mile, at-risk shipments, trend chart
+4. **Freight Audit** — carrier scorecards, invoice discrepancies
 
-### 5:00 – 8:00 — Freight + Risk
+### 8:00 – 10:00 — Risk + Data Pipeline
 
-1. **Freight Audit** — scorecard carriers, facturas con discrepancias
-2. **Risk & Compliance** — alertas clima/aduanas/puerto, filtros por tipo
-3. Conectar con operaciones reales: visibility + audit + risk
+1. **Risk & Compliance** — weather/customs/port alerts; **filter by alert type** (input range)
+2. **Data Pipeline** — EDI/TMS health metrics; point to `source: snowflake-personal` log if synced
+3. Data lineage: [DATA.md](./DATA.md) + [SNOWFLAKE_PIPELINE.md](./SNOWFLAKE_PIPELINE.md)
 
-### 8:00 – 10:00 — Data Pipeline + origen de datos
+### 10:00 – 13:00 — LogiPulse AI (3 distinct prompts)
 
-1. **Data Pipeline** — health metrics, logs EDI/TMS
-2. Explicar: data viene de **seed SQL** / migraciones ([DATA.md](./DATA.md))
-3. Integraciones guarda credenciales; ingesta real sería un worker externo
+1. **LogiPulse AI** — context panel (fleet, lanes, carriers); save context
+2. **Prompt 1:** *"Summarize at-risk shipments and root causes"*
+3. **Prompt 2:** *"What is the customs impact on Laredo lanes this week?"*
+4. **Prompt 3:** *"If OTD drops below 90%, what actions should operations take?"*
+5. Mention: Gemini via Edge Function `ai-gemini`, three-layer prompt (static + tenant + live snapshot)
 
-### 10:00 – 13:00 — LogiPulse AI
+### 13:00 – 15:00 — Integrations + architecture
 
-1. **LogiPulse AI** — panel contexto (flota, lanes, carriers)
-2. Guardar contexto
-3. **Asistente** — prompt sugerido: *"Resume envíos en riesgo"*
-4. Mencionar: Gemini vía Edge Function `ai-gemini`, contexto inyectado
-
-### 13:00 – 15:00 — Integraciones + arquitectura
-
-1. **Integraciones** — TMS, WMS, EDI mock
+1. **Integrations** — TMS, WMS, EDI mock credentials
 2. Stack: React 19, Vite, Tailwind, Supabase, recharts
 3. Tests: Vitest + Playwright, CI GitHub Actions
-4. Deploy URL: https://logipulse-analytics.onrender.com + repo GitHub
+4. Deploy: https://logipulse-analytics.onrender.com + GitHub repo
 
-### 15:00 – 20:00 — Q&A / cierre
+### 15:00 – 20:00 — Wrap-up / Q&A style
 
 - Design doc: `docs/DESIGN_AND_TESTING.md`
-- Task board: `docs/TRELLO.md`
-- Cómo agregar data: `docs/DATA.md`
+- User stories: `docs/USER_STORIES.md`
+- Task board: Trello URL in README + `docs/TRELLO.md`
+- Submission checklist: `docs/SUBMISSION.md`
 
 ---
 
-## Checklist pre-grabación
+## Pre-recording checklist
 
-- [ ] NorthLine visible en Admin
-- [ ] Analyst ve datos en todos los módulos
-- [ ] Chat IA responde (API key configurada)
-- [ ] Build producción OK (`npm run build`)
-- [ ] URL Render en README (si aplica)
+- [ ] NorthLine or Redwood visible in Admin
+- [ ] Analyst sees data in all modules
+- [ ] AI chat responds (API key configured)
+- [ ] Production build OK (`npm run build`)
+- [ ] Hard refresh Render before recording (`Ctrl+Shift+R`)
+- [ ] Recording URL pasted in `docs/SUBMISSION.md`

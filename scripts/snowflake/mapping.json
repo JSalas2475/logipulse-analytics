@@ -1,0 +1,72 @@
+{
+  "schema": "LOGIPULSE_CAPSTONE",
+  "sourcePrefix": "VW_LOGIPULSE_",
+  "entities": {
+    "carriers": {
+      "sourceTable": "VW_LOGIPULSE_CARRIERS",
+      "targetTable": "CARRIERS",
+      "columns": {
+        "name": "NAME",
+        "scac": "SCAC",
+        "on_time_pct": "ON_TIME_PCT",
+        "cost_index": "COST_INDEX",
+        "rating": "RATING",
+        "active": "ACTIVE"
+      }
+    },
+    "shipments": {
+      "sourceTable": "VW_LOGIPULSE_SHIPMENTS",
+      "targetTable": "SHIPMENTS",
+      "columns": {
+        "reference": "REFERENCE",
+        "origin_city": "ORIGIN_CITY",
+        "dest_city": "DEST_CITY",
+        "status": "STATUS",
+        "scheduled_at": "SCHEDULED_AT",
+        "delivered_at": "DELIVERED_AT",
+        "cost_per_mile": "COST_PER_MILE",
+        "dwell_hours": "DWELL_HOURS",
+        "on_time": "ON_TIME",
+        "carrier_scac": "CARRIER_SCAC"
+      }
+    },
+    "freight_invoices": {
+      "sourceTable": "VW_LOGIPULSE_FREIGHT_INVOICES",
+      "targetTable": "FREIGHT_INVOICES",
+      "columns": {
+        "invoice_number": "INVOICE_NUMBER",
+        "billed_amount": "BILLED_AMOUNT",
+        "audited_amount": "AUDITED_AMOUNT",
+        "discrepancy_flag": "DISCREPANCY_FLAG",
+        "period_start": "PERIOD_START",
+        "period_end": "PERIOD_END",
+        "carrier_scac": "CARRIER_SCAC"
+      }
+    },
+    "route_alerts": {
+      "sourceTable": "VW_LOGIPULSE_ROUTE_ALERTS",
+      "targetTable": "ROUTE_ALERTS",
+      "columns": {
+        "alert_type": "ALERT_TYPE",
+        "severity": "SEVERITY",
+        "region": "REGION",
+        "title": "TITLE",
+        "message": "MESSAGE",
+        "active": "ACTIVE"
+      }
+    },
+    "edi_ingest_logs": {
+      "sourceTable": "VW_LOGIPULSE_EDI_INGEST",
+      "targetTable": "EDI_INGEST_LOGS",
+      "columns": {
+        "source": "SOURCE",
+        "records_in": "RECORDS_IN",
+        "records_ok": "RECORDS_OK",
+        "errors": "ERRORS",
+        "latency_ms": "LATENCY_MS",
+        "status": "STATUS",
+        "ran_at": "RAN_AT"
+      }
+    }
+  }
+}

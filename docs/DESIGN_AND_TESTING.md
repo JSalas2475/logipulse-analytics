@@ -38,9 +38,22 @@ flowchart LR
 | LogiPulse AI | `/ia` | `ai.js` + `aiContextBuilder.js` | `empresas.contexto_ia`, ops tables |
 | Integrations | `/integraciones` | `integrationsStorage.js` | `empresa_integraciones` |
 
-**Data architecture:** Operational tables are **read-only in the UI**. Data enters via SQL migrations/seeds or manual INSERT. See [DATA.md](./DATA.md).
+**Data architecture:** Operational tables are **read-only in the UI**. Data enters via SQL migrations/seeds, **Snowflake sync**, or manual INSERT. See [DATA.md](./DATA.md).
 
-Migrations: `20260608000000_logistics_modules.sql`, `20260608010000_logistics_demo_seed.sql`, `20260609000000_enable_ia_integraciones_modules.sql`, `20260610000000_northline_contexto_ia_seed.sql`
+### Enterprise data lineage (initiative)
+
+```mermaid
+flowchart LR
+  Redwood[(Snowflake Redwood)]
+  Personal[(Personal Snowflake)]
+  SB[(Supabase)]
+  Redwood -->|snowflake:etl| Personal
+  Personal -->|snowflake:sync| SB
+```
+
+Migrations: `20260608000000_logistics_modules.sql`, `20260608010000_logistics_demo_seed.sql`, `20260609000000_enable_ia_integraciones_modules.sql`, `20260610000000_northline_contexto_ia_seed.sql`, `20260611000000_redwood_logistics_tenant.sql`
+
+Pipeline runbook: [SNOWFLAKE_PIPELINE.md](./SNOWFLAKE_PIPELINE.md)
 
 ## 3. LogiPulse AI Architecture
 
@@ -84,6 +97,7 @@ flowchart TB
 - `thinkingConfig.thinkingBudget: 0` — prevents thinking tokens from consuming output budget
 - `maxOutputTokens: 2048` — full responses for demo
 - Returns `finishReason`; appends truncation notice on `MAX_TOKENS`
+- Response parsing in `_shared/geminiResponse.ts`; contract-tested via `geminiResponseParser.test.js`
 - Secret: `GEMINI_API_KEY` ([Google AI Studio](https://aistudio.google.com))
 
 ## 4. Deployment Options & Cost Implications
@@ -116,7 +130,8 @@ See [DEPLOY.md](./DEPLOY.md) for Render env vars and verification checklist.
 | Analyst logs in | — | `auth.spec.js` | Demo script |
 | Control Tower KPIs | `towerStorage.test.js` | `modules.spec.js` | NorthLine data |
 | Freight / Compliance / Pipeline load | `formatters.test.js` | `modules.spec.js` (sidebar) | Demo script |
-| AI chat with tenant context | `aiContextBuilder.test.js`, `claude.test.js` | `modules.spec.js` (/ia load) | Live Gemini call |
+| AI chat with tenant context | `aiContextBuilder.test.js`, `claude.test.js`, `geminiResponseParser.test.js` | `modules.spec.js` (/ia load) | Live Gemini call |
+| Snowflake enterprise sync | — | — | `snowflake:etl` + `snowflake:sync` |
 | Admin CRUD | `modules.test.js` | — | Superadmin path |
 | Multi-tenant isolation | — | — | RLS + two tenants |
 
@@ -124,7 +139,7 @@ See [DEPLOY.md](./DEPLOY.md) for Render env vars and verification checklist.
 
 | Type | Tool | Files |
 |------|------|-------|
-| Unit | Vitest | `modules.test.js`, `formatters.test.js`, `claude.test.js`, `towerStorage.test.js`, `aiContextBuilder.test.js` |
+| Unit | Vitest | `modules.test.js`, `formatters.test.js`, `claude.test.js`, `towerStorage.test.js`, `aiContextBuilder.test.js`, `geminiResponseParser.test.js` |
 | E2E | Playwright | `e2e/auth.spec.js`, `e2e/modules.spec.js` |
 | CI | GitHub Actions | lint + test + build + e2e |
 
@@ -144,7 +159,7 @@ npm run build
 | Sprint 1 | Rebrand + greenfield setup | Done |
 | Sprint 2 | Redesign + logistics modules + tests | Done |
 | Sprint 3 | AI chat + data docs + deploy prep | Done |
-| Sprint 4 | Gemini fix, operational snapshot, tests, doc hardening | Done |
+| Sprint 4 | Gemini fix, operational snapshot, Snowflake pipeline, rubric 5/5 docs | Done |
 
 ## 8. Rubric Alignment
 
@@ -152,7 +167,10 @@ npm run build
 |-------------|--------|
 | Documented repo | Done |
 | Deploy link | [logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
-| Task board | `docs/TRELLO.md` |
+| Task board | Trello URL in README + `docs/TRELLO.md` |
+| User stories | `docs/USER_STORIES.md` |
+| Snowflake pipeline | `docs/SNOWFLAKE_PIPELINE.md` |
+| Submission checklist | `docs/SUBMISSION.md` |
 | CI/CD with tests | Done |
 | Automated tests | Unit + E2E |
 | Design doc (patterns, deployment costs, testing) | This file |
