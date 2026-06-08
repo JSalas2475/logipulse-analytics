@@ -151,7 +151,7 @@ npm run build
 | Requirement | Status |
 |-------------|--------|
 | Documented repo | Done |
-| Deploy link | Set in README after Render deploy |
+| Deploy link | [logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
 | Task board | `docs/TRELLO.md` |
 | CI/CD with tests | Done |
 | Automated tests | Unit + E2E |

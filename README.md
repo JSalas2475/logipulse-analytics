@@ -47,7 +47,7 @@ See **[ONBOARDING.md](./ONBOARDING.md)** for greenfield Supabase setup.
 
 Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 
-**Production URL:** `_PENDING_` (paste after Render deploy)
+**Production URL:** https://logipulse-analytics.onrender.com
 
 ## Commands
 
@@ -66,7 +66,7 @@ Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 | Deliverable | Location |
 |-------------|----------|
 | Repository | GitHub + `quantic-grader` |
-| Deploy | Render — URL above |
+| Deploy | [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
 | Data guide | [docs/DATA.md](./docs/DATA.md) |
 | Demo script | [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md) |
 | Task board | [docs/TRELLO.md](./docs/TRELLO.md) |

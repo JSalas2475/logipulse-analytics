@@ -4,7 +4,7 @@ MSSE Capstone — Quantic School of Business and Technology
 
 ## Pre-requisitos
 
-- App en localhost o URL Render
+- App en [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) o localhost
 - Superadmin: `VITE_SUPERADMIN_EMAIL`
 - Usuario analyst asignado a **NorthLine Logistics**
 - `npm run db:push` aplicado (seed demo)
@@ -52,7 +52,7 @@ MSSE Capstone — Quantic School of Business and Technology
 1. **Integraciones** — TMS, WMS, EDI mock
 2. Stack: React 19, Vite, Tailwind, Supabase, recharts
 3. Tests: Vitest + Playwright, CI GitHub Actions
-4. Deploy URL (Render) + repo GitHub
+4. Deploy URL: https://logipulse-analytics.onrender.com + repo GitHub
 
 ### 15:00 – 20:00 — Q&A / cierre
 

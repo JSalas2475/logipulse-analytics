@@ -14,7 +14,7 @@
 | US-17: Purge legacy modules | Done |
 | US-18: LogiPulse AI + Integraciones logísticas | Done |
 
-## Sprint 3 — Delivery (Done — deploy URL pendiente usuario)
+## Sprint 3 — Delivery (Done)
 
 | User Story | Status |
 |------------|--------|
@@ -22,7 +22,7 @@
 | US-21: Chat logístico LogiPulse AI | Done |
 | US-22: docs/DATA.md — origen y carga de datos | Done |
 | US-23: docs/DEPLOY.md + DEMO_SCRIPT.md | Done |
-| US-24: Deploy Render + URL in README | Pending (acción manual) |
+| US-24: Deploy Render + URL in README | Done — https://logipulse-analytics.onrender.com |
 | US-25: Demo recording 15–20 min | Pending (acción manual) |
 
 ## Board columns
