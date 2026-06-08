@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { getWebServerEnv } from './e2e/helpers.js'
 
 export default defineConfig({
   testDir: './e2e',
@@ -13,6 +14,8 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    env: getWebServerEnv(),
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 })
