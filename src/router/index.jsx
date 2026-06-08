@@ -1,30 +1,33 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ProtectedRoute, AdminRoute, PageLoader } from './guards'
+import { lazyWithRetry } from './lazyWithRetry'
+import RouteErrorFallback from './RouteErrorFallback'
 
-const Login          = lazy(() => import('../pages/Login'))
-const AppLayout      = lazy(() => import('../layouts/AppLayout'))
-const ControlTower   = lazy(() => import('../pages/tower/ControlTower'))
-const FreightAudit   = lazy(() => import('../pages/freight/FreightAudit'))
-const RiskCompliance = lazy(() => import('../pages/compliance/RiskCompliance'))
-const DataPipeline   = lazy(() => import('../pages/pipeline/DataPipeline'))
-const LogiPulseAI    = lazy(() => import('../pages/ia/LogiPulseAI'))
-const Integraciones  = lazy(() => import('../pages/integraciones/Integraciones'))
+const Login          = lazyWithRetry(() => import('../pages/Login'))
+const AppLayout      = lazyWithRetry(() => import('../layouts/AppLayout'))
+const ControlTower   = lazyWithRetry(() => import('../pages/tower/ControlTower'))
+const FreightAudit   = lazyWithRetry(() => import('../pages/freight/FreightAudit'))
+const RiskCompliance = lazyWithRetry(() => import('../pages/compliance/RiskCompliance'))
+const DataPipeline   = lazyWithRetry(() => import('../pages/pipeline/DataPipeline'))
+const LogiPulseAI    = lazyWithRetry(() => import('../pages/ia/LogiPulseAI'))
+const Integraciones  = lazyWithRetry(() => import('../pages/integraciones/Integraciones'))
 
-const AdminLayout     = lazy(() => import('../pages/admin/AdminLayout'))
-const EmpresasList    = lazy(() => import('../pages/admin/EmpresasList'))
-const EmpresasNueva   = lazy(() => import('../pages/admin/EmpresasNueva'))
-const EmpresasDetalle = lazy(() => import('../pages/admin/EmpresasDetalle'))
-const UsuariosList    = lazy(() => import('../pages/admin/UsuariosList'))
-const UsuariosNuevo   = lazy(() => import('../pages/admin/UsuariosNuevo'))
-const UsuariosDetalle = lazy(() => import('../pages/admin/UsuariosDetalle'))
-const NotFound        = lazy(() => import('../pages/NotFound'))
+const AdminLayout     = lazyWithRetry(() => import('../pages/admin/AdminLayout'))
+const EmpresasList    = lazyWithRetry(() => import('../pages/admin/EmpresasList'))
+const EmpresasNueva   = lazyWithRetry(() => import('../pages/admin/EmpresasNueva'))
+const EmpresasDetalle = lazyWithRetry(() => import('../pages/admin/EmpresasDetalle'))
+const UsuariosList    = lazyWithRetry(() => import('../pages/admin/UsuariosList'))
+const UsuariosNuevo   = lazyWithRetry(() => import('../pages/admin/UsuariosNuevo'))
+const UsuariosDetalle = lazyWithRetry(() => import('../pages/admin/UsuariosDetalle'))
+const NotFound        = lazyWithRetry(() => import('../pages/NotFound'))
 
 const S = ({ children }) => <Suspense fallback={<PageLoader />}>{children}</Suspense>
 
 export const router = createBrowserRouter([
   {
     path: '/login',
+    errorElement: <RouteErrorFallback />,
     element: (
       <Suspense fallback={<div className="min-h-screen bg-bg-primary" />}>
         <Login />
@@ -33,6 +36,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
+    errorElement: <RouteErrorFallback />,
     element: (
       <ProtectedRoute>
         <AppLayout />
@@ -67,6 +71,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '*',
+    errorElement: <RouteErrorFallback />,
     element: (
       <Suspense fallback={null}>
         <NotFound />

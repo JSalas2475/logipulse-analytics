@@ -1,14 +1,6 @@
 import { Component } from 'react'
 
-/**
- * Detecta errores de "Failed to fetch dynamically imported module" que
- * ocurren cuando el usuario tiene el index.html cacheado de un deploy
- * anterior pero los chunks JS hashed cambiaron en un deploy nuevo.
- *
- * Si detecta este error, recarga la página automáticamente UNA VEZ
- * (controlado con sessionStorage para evitar loops infinitos).
- */
-const RELOAD_FLAG = 'lf_chunk_reloaded'
+const RELOAD_FLAG = 'lp_chunk_reload'
 
 function isChunkLoadError(error) {
   const msg = error?.message ?? ''
@@ -35,11 +27,8 @@ export default class ChunkErrorBoundary extends Component {
   }
 
   componentDidMount() {
-    // Reset del flag al cargar exitosamente — la siguiente sesión podrá recargar
-    // una vez más si vuelve a haber otro deploy.
     const stamp = Number(sessionStorage.getItem(RELOAD_FLAG))
     if (stamp && Date.now() - stamp > 30_000) {
-      // Pasaron más de 30s desde el reload → la carga sí terminó, limpiar flag
       sessionStorage.removeItem(RELOAD_FLAG)
     }
   }
@@ -59,14 +48,13 @@ export default class ChunkErrorBoundary extends Component {
             <span className="text-2xl">⚠️</span>
           </div>
           <h1 className="text-xl font-bold text-text-primary mb-2">
-            Algo salió mal
+            Something went wrong
           </h1>
           <p className="text-text-muted text-sm leading-relaxed mb-5">
-            Hubo un error al cargar esta página. Probablemente tu navegador
-            tiene una versión vieja de la app en cache.
+            Your browser may have a cached version from a previous deploy. Reload to fetch the latest app.
           </p>
-          <button onClick={this.handleReload} className="btn-primary">
-            Recargar la página
+          <button type="button" onClick={this.handleReload} className="btn-primary">
+            Reload page
           </button>
         </div>
       </div>
