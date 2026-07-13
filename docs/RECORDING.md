@@ -22,7 +22,7 @@ Quantic Presentation Rubric: deployed app, range of inputs, operates correctly t
 | 7:00–10:00 | Risk (filter alert type) + Data Pipeline |
 | 10:00–14:00 | LogiPulse AI — **3 prompts:** (1) at-risk summary (2) Laredo customs impact (3) actions if OTD &lt; 90% |
 | 14:00–17:00 | Integraciones + stack + CI + design doc |
-| 17:00–20:00 | Trello, repo, wrap-up |
+| 17:00–20:00 | GitHub Projects board, repo, wrap-up |
 
 ## Upload
 

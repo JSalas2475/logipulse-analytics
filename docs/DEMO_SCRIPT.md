@@ -60,7 +60,7 @@ MSSE Capstone — Quantic School of Business and Technology
 
 - Design doc: `docs/DESIGN_AND_TESTING.md`
 - User stories: `docs/USER_STORIES.md`
-- Task board: Trello URL in README
+- Task board: GitHub Projects URL in README
 - Submission: `docs/SUBMISSION.md`
 
 ---

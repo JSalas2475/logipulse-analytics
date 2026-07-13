@@ -167,7 +167,7 @@ npm run build
 |-------------|--------|
 | Documented repo | Done |
 | Deploy link | [logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
-| Task board | Trello URL in README + `docs/TRELLO.md` |
+| Task board | GitHub Projects URL in README + `docs/TRELLO.md` |
 | User stories | `docs/USER_STORIES.md` |
 | Snowflake pipeline | `docs/SNOWFLAKE_PIPELINE.md` |
 | Submission checklist | `docs/SUBMISSION.md` |

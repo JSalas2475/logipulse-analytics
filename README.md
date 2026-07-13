@@ -69,7 +69,7 @@ Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 |-------------|----------|
 | Repository | [github.com/JSalas2475/logipulse-analytics](https://github.com/JSalas2475/logipulse-analytics) + invite `quantic-grader` ([SUBMISSION.md](./docs/SUBMISSION.md)) |
 | Deploy | [https://logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
-| Task board (Trello) | _Paste your board URL here_ — setup: [docs/TRELLO_SETUP.md](./docs/TRELLO_SETUP.md) |
+| Task board (GitHub Projects) | [github.com/users/JSalas2475/projects/1](https://github.com/users/JSalas2475/projects/1) — setup: [docs/TRELLO_SETUP.md](./docs/TRELLO_SETUP.md) |
 | User stories | [docs/USER_STORIES.md](./docs/USER_STORIES.md) |
 | Data guide | [docs/DATA.md](./docs/DATA.md) |
 | Snowflake pipeline | [docs/SNOWFLAKE_PIPELINE.md](./docs/SNOWFLAKE_PIPELINE.md) |
