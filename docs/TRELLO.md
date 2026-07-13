@@ -32,8 +32,8 @@ _(Replace with your live Trello URL after creation — see [TRELLO_SETUP.md](./T
 
 | User Story | Status |
 |------------|--------|
-| US-26: Snowflake pipeline (Redwood → personal SF → Supabase) | Done — [SNOWFLAKE_PIPELINE.md](./SNOWFLAKE_PIPELINE.md) |
-| US-27: quantic-grader invited | Action required — [SUBMISSION.md](./SUBMISSION.md) |
+| US-26: Snowflake pipeline (docs/scripts) | Documented / out of scope for this delivery |
+| US-27: quantic-grader invited | Done — invitation sent |
 | US-28: Trello board URL in README | Action required — [TRELLO_SETUP.md](./TRELLO_SETUP.md) |
 | US-29: USER_STORIES.md + English docs | Done |
 | US-30: GitHub Secrets for CI E2E | Documented — [GITHUB_SECRETS.md](./GITHUB_SECRETS.md) |
