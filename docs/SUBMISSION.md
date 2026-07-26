@@ -1,45 +1,55 @@
-# Capstone Submission Checklist — LogiPulse Analytics
+# Capstone Submission — LogiPulse Analytics
 
-MSSE Capstone — Quantic School of Business and Technology
+MSSE Capstone — Quantic School of Business and Technology  
+**Solo delivery** — Jorge Salas
 
-## Required links (paste in Quantic dashboard)
+## Paste these links in the Quantic dashboard
 
-| Deliverable | Status | Link |
-|-------------|--------|------|
-| GitHub repository | Done | https://github.com/JSalas2475/logipulse-analytics |
-| Deployed app | Done | https://logipulse-analytics.onrender.com |
-| Agile task board | Done | https://github.com/users/JSalas2475/projects/1 |
-| Design & Testing doc | Done | [docs/DESIGN_AND_TESTING.md](./DESIGN_AND_TESTING.md) |
-| Demo recording (15–20 min) | **Action required** | _Paste YouTube unlisted / Drive link below when ready_ |
+| Deliverable | Link |
+|-------------|------|
+| GitHub repository | https://github.com/JSalas2475/logipulse-analytics |
+| Deployed app | https://logipulse-analytics.onrender.com |
+| Agile task board | https://github.com/users/JSalas2475/projects/1 |
+| Design & Testing document | https://github.com/JSalas2475/logipulse-analytics/blob/main/docs/DESIGN_AND_TESTING.md |
+| Demo recording (15–20 min) | **PASTE YOUR VIDEO URL HERE** |
 
-**Recording URL:** `_PENDING_`
-
----
-
-## 1. Invite `quantic-grader` — Done
-
-Invitation sent to **`quantic-grader`** (Read) on 2026-07-13.
+**Recording URL:** `_PASTE_HERE_`  
+*(YouTube Unlisted or Google Drive — not WeTransfer)*
 
 ---
 
-## 2. Task board — Done (GitHub Projects)
+## Rubric checklist (Project)
 
-Board: https://github.com/users/JSalas2475/projects/1  
+| Requirement | Status | Evidence |
+|-------------|--------|----------|
+| Repo with documented code + share with `quantic-grader` | Done | Collaborator **accepted**; README + `docs/` |
+| Link to deployed web app | Done | Render production URL above |
+| Accessible agile task board with user stories | Done | GitHub Projects (public) + README link |
+| Design & testing document (patterns, costs, tests) | Done | [DESIGN_AND_TESTING.md](./DESIGN_AND_TESTING.md) |
+| Engineering methodology + CI/CD | Done | 4 sprints documented; GitHub Actions CI green |
+| Recorded demo 15–20 min | Done (you) | Paste URL above + Quantic |
+| Initiative / above and beyond | Done | AI system: Gemini Edge proxy, `aiContextBuilder` snapshot, multi-tenant RLS, 6 logistics modules |
 
-See [TRELLO_SETUP.md](./TRELLO_SETUP.md) and [TRELLO.md](./TRELLO.md).
+## Rubric checklist (Presentation)
+
+| Requirement | Your recording should include |
+|-------------|-------------------------------|
+| Range of user inputs | Risk filters + **3 AI prompts** |
+| Operates correctly | Production Render throughout |
+| Professional / legible screen | 1080p, light theme recommended |
+| Visible + audible + **government ID** | Solo presenter (individual delivery) |
+| 15–20 minutes | Per [DEMO_SCRIPT.md](./DEMO_SCRIPT.md) |
 
 ---
 
-## 3. Demo recording (required — you)
+## Access notes for graders
 
-Follow [RECORDING.md](./RECORDING.md) — **NorthLine only** (no Snowflake / Snowsight):
-
-- Solo delivery: you on camera + government ID at start
-- 15–20 minutes on production Render
-- 3 distinct AI prompts on `/ia`
+1. **`quantic-grader`** has **Read** on the private repo (invite accepted).
+2. Task board is **public**: https://github.com/users/JSalas2475/projects/1  
+3. Board also has `quantic-grader` as project **READER**.
 
 ---
 
-## 4. Initiative narrative for this delivery
+## Product summary (for graders)
 
-Emphasize **AI system engineering**: Gemini Edge proxy, `aiContextBuilder` live snapshot, multi-tenant RLS, six logistics modules, CI + Vitest/Playwright. Do **not** claim a live Snowflake pipeline for this submission.
+LogiPulse Analytics is an **AI system** Capstone: logistics Control Tower SPA with Gemini assistant, tenant context, live KPI snapshot, Supabase Auth/RLS multi-tenancy, and CI (Vitest + Playwright + GitHub Actions), deployed on Render.

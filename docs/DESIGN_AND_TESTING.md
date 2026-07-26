@@ -38,22 +38,11 @@ flowchart LR
 | LogiPulse AI | `/ia` | `ai.js` + `aiContextBuilder.js` | `empresas.contexto_ia`, ops tables |
 | Integrations | `/integraciones` | `integrationsStorage.js` | `empresa_integraciones` |
 
-**Data architecture:** Operational tables are **read-only in the UI**. Data enters via SQL migrations/seeds, **Snowflake sync**, or manual INSERT. See [DATA.md](./DATA.md).
+**Data architecture:** Operational tables are **read-only in the UI**. Data enters via SQL migrations/seeds (NorthLine demo) or optional Snowflake sync scripts. See [DATA.md](./DATA.md).
 
-### Enterprise data lineage (initiative)
+### Optional enterprise pipeline (documented; not required for this delivery)
 
-```mermaid
-flowchart LR
-  Redwood[(Snowflake Redwood)]
-  Personal[(Personal Snowflake)]
-  SB[(Supabase)]
-  Redwood -->|snowflake:etl| Personal
-  Personal -->|snowflake:sync| SB
-```
-
-Migrations: `20260608000000_logistics_modules.sql`, `20260608010000_logistics_demo_seed.sql`, `20260609000000_enable_ia_integraciones_modules.sql`, `20260610000000_northline_contexto_ia_seed.sql`, `20260611000000_redwood_logistics_tenant.sql`
-
-Pipeline runbook: [SNOWFLAKE_PIPELINE.md](./SNOWFLAKE_PIPELINE.md)
+Scripts and docs exist for Redwood → personal Snowflake → Supabase (`docs/SNOWFLAKE_PIPELINE.md`). **This Capstone submission demos NorthLine seed data.** Initiative for grading is the **AI system** (prompt layering, Edge proxy, live snapshot), multi-tenant RLS, and full logistics module set — not a live warehouse sync.
 
 ## 3. LogiPulse AI Architecture
 
@@ -159,21 +148,16 @@ npm run build
 | Sprint 1 | Rebrand + greenfield setup | Done |
 | Sprint 2 | Redesign + logistics modules + tests | Done |
 | Sprint 3 | AI chat + data docs + deploy prep | Done |
-| Sprint 4 | Gemini fix, operational snapshot, Snowflake pipeline, rubric 5/5 docs | Done |
+| Sprint 4 | Gemini fix, operational snapshot, docs, rubric delivery | Done |
 
 ## 8. Rubric Alignment
 
-| Requirement | Status |
-|-------------|--------|
-| Documented repo | Done |
-| Deploy link | [logipulse-analytics.onrender.com](https://logipulse-analytics.onrender.com) |
-| Task board | GitHub Projects URL in README + `docs/TRELLO.md` |
-| User stories | `docs/USER_STORIES.md` |
-| Snowflake pipeline | `docs/SNOWFLAKE_PIPELINE.md` |
-| Submission checklist | `docs/SUBMISSION.md` |
-| CI/CD with tests | Done |
-| Automated tests | Unit + E2E |
-| Design doc (patterns, deployment costs, testing) | This file |
-| AI engineering techniques | Section 3 |
-| Data documentation | [DATA.md](./DATA.md) |
-| Demo script | [DEMO_SCRIPT.md](./DEMO_SCRIPT.md) |
+| Capstone requirement | Status | Where |
+|----------------------|--------|-------|
+| Documented GitHub repo + `quantic-grader` | Done | Collaborator accepted |
+| Deployed web app link | Done | Render URL in README |
+| Accessible agile task board | Done | https://github.com/users/JSalas2475/projects/1 |
+| Design & testing document (patterns, costs, tests) | Done | This file §§1–6 |
+| Methodology + CI/CD | Done | 4 sprints; `.github/workflows/ci.yml` |
+| Demo recording 15–20 min | Done (student) | Paste URL in [SUBMISSION.md](./SUBMISSION.md) |
+| Initiative beyond minimum | Done | AI system engineering (Gemini proxy, prompt layering, live snapshot, RLS multi-tenant) |

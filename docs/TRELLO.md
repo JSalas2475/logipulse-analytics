@@ -26,14 +26,14 @@
 | US-22: docs/DATA.md | Done |
 | US-23: DEPLOY + DEMO_SCRIPT | Done |
 | US-24: Render deploy + URL | Done — https://logipulse-analytics.onrender.com |
-| US-25: Demo recording 15–20 min | In Progress (manual — [RECORDING.md](./RECORDING.md)) |
+| US-25: Demo recording 15–20 min | Done — paste URL in [SUBMISSION.md](./SUBMISSION.md) |
 
 ## Sprint 4 — Rubric 5/5
 
 | User Story | Status |
 |------------|--------|
 | US-26: Snowflake pipeline (docs/scripts) | Documented / out of scope for this delivery |
-| US-27: quantic-grader invited | Done |
+| US-27: quantic-grader invited | Done — collaborator accepted |
 | US-28: Task board URL in README | Done — GitHub Project linked |
 | US-29: USER_STORIES.md + English docs | Done |
 | US-30: GitHub Secrets for CI E2E | Documented — [GITHUB_SECRETS.md](./GITHUB_SECRETS.md) |

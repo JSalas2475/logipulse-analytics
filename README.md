@@ -75,7 +75,7 @@ Full guide: **[docs/DEPLOY.md](./docs/DEPLOY.md)**
 | Snowflake pipeline | [docs/SNOWFLAKE_PIPELINE.md](./docs/SNOWFLAKE_PIPELINE.md) |
 | Demo script | [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md) |
 | Recording guide | [docs/RECORDING.md](./docs/RECORDING.md) |
-| Submission checklist | [docs/SUBMISSION.md](./docs/SUBMISSION.md) |
+| Submission checklist (Quantic links) | [docs/SUBMISSION.md](./docs/SUBMISSION.md) |
 | CI secrets | [docs/GITHUB_SECRETS.md](./docs/GITHUB_SECRETS.md) |
 | Design & Testing | [docs/DESIGN_AND_TESTING.md](./docs/DESIGN_AND_TESTING.md) |
 | Task board (markdown) | [docs/TRELLO.md](./docs/TRELLO.md) |
